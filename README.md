@@ -206,15 +206,24 @@ naming scheme, the technical rules and the validation gates.
   10 gates, documents, CLI (`plan`, `generate`, `validate`, `inventory`, `catalog`)
 - [x] `utilities/layout.py` + `config/layout.xml` - deterministic geometry, no numbers in code
 - [x] `specifications/example.json` - a complete specification that builds (`Source -> Queue -> Service -> Sink`)
-- [x] `tests/` - 55 `unittest` tests: the six templates round-trip byte-identical, the blocked
-  `TelaioTech_ASIS` plan matches the PowerShell plan line for line, the example spec builds
-  and passes every gate
+- [~] `tests/` - 55 `unittest` tests, 54 passing: the six templates round-trip byte-identical,
+  the blocked `TelaioTech_ASIS` plan resolves its requirements the same way, and the example spec
+  builds and passes every gate. The one failure is
+  `ParityTest.test_blocked_plan_matches_the_powershell_plan_line_for_line`: `app/planner.py`
+  deliberately words the experiment operation `final time 8760 hours (stop condition left as the
+  donor's - manual step)` where the golden `generated/telaiotech_asis/PLAN.md` says `stop at 8760
+  hours`, because only `<FinalTime>` is written and `<StopOption>` is left alone. The port and its
+  record disagree by design, so resolving it is a decision, not a typo: regenerate the golden (it
+  is a recorded PowerShell artifact, see `.clinerules` 5) or let the parity allowance in
+  `tests/test_pipeline.py` accept the rewording
 - [x] `specifications/supermarket.md` - the Markdown spec `.clinerules` section 3 asks for,
   mirroring `production_line.md` sections 1-8 with a JSON line number per figure; its D3 records
   that the pipeline cannot build it, and why
 - [x] `generated/Supermarket/` - three checkouts with shortest-queue routing, assembled by
   `tools/build_supermarket.py`; opens, builds and runs in AnyLogic 8.9 (two runs made, each
-  stopped by a defect that is now fixed and gated, and all 21 static gates pass)
+  stopped by a defect that is now fixed and gated). `python tools/build_supermarket.py --check`
+  reports `19/19 gates passed`; the table behind it adds gate G1 and gate G2 as PENDING, and those
+  are the two unchecked items below
 - [ ] Gate G1 - one run of `generated/Supermarket/probe/SelectOutputProbe.alp` in AnyLogic 8.9
 - [ ] Gate G2 - the five recorded seeds plus five more; `.clinerules` section 6 needs `>= 10`
   before any mean in `specifications/supermarket.md` section 4 is a result

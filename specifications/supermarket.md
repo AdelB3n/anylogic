@@ -226,6 +226,13 @@ does not - is what gate G1 exists for.
   `generated/productionline/ProductionLine.alp` instead. This is not a defect to fix casually:
   supporting the model in the pipeline needs a `SelectOutput` donor in `templates/`, which does
   not exist. Recorded in the JSON itself as `generator_note` (line 91).
+  The same gap appears on the checking side, measured on 2026-12-03:
+  `python -m app validate --alp generated\Supermarket\Supermarket.alp` **exits 1** with
+  `[FAIL] block classes known: Main/routeLane -> SelectOutput` (the other seven checks pass),
+  because `SelectOutput` is not a class in `catalog/`. That verdict is correct and expected, not
+  a regression: `app validate` must not be used as this model's gate. The gate tool is
+  `python tools/build_supermarket.py --check`, which reports `19/19 gates passed`, and the
+  table in `VALIDATION.md` adds G1 and G2 to it as PENDING.
 - D4. `specifications/supermarket.json` has no reader in the pipeline. It is kept as written by
   its author and this document is the reading that governs; the same values are hardcoded in
   `tools/build_supermarket.py::supermarket_spec()`. There is no `spec_graph` twin, unlike
@@ -242,7 +249,9 @@ does not - is what gate G1 exists for.
 
 The build itself is reproducible and deterministic (`python tools/build_supermarket.py`, same
 skeleton and same operations give the same bytes; `--check` re-runs the static gates without
-writing, `--probe` rebuilds the probe). It cannot open AnyLogic, so two gates stay open:
+writing, `--probe` rebuilds the probe). **Re-check it with `python tools/build_supermarket.py
+--check`**, which reports `19/19 gates passed` - not with `python -m app validate`, which exits 1
+on this model by design (D3). It cannot open AnyLogic, so two gates stay open:
 
 | Gate | Passes when | Blocks |
 | --- | --- | --- |

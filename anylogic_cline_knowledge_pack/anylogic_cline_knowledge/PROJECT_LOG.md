@@ -196,6 +196,20 @@ touched, and no model claim changed status: gate G1 and gate G2 remain open.
 - De-duplicated `README.md` section 5: the TelaioTech "Markdown specs" and "generated/" bullets and
   the E1-E4 bullet each appeared twice; the second copy is gone. Supermarket now has its own
   entries there, with G1 and G2 as the two unchecked items.
+- Two facts were verified while checking the work, and both are recorded so the next session does
+  not re-derive them:
+  `python -m app validate --alp generated\Supermarket\Supermarket.alp` **exits 1** with
+  `[FAIL] block classes known: Main/routeLane -> SelectOutput` (the other seven checks pass), while
+  `python tools/build_supermarket.py --check` reports `19/19 gates passed`. Neither is wrong: the
+  app validator has no `SelectOutput` class in `catalog/`. Written up as spec D3.
+- The suite is **54 of 55**, not green: `ParityTest.test_blocked_plan_matches_the_powershell_plan_line_for_line`
+  fails at PLAN.md row 165 because `app/planner.py:353-355` deliberately writes
+  `final time 8760 hours (stop condition left as the donor's - manual step)` where the golden
+  `generated/telaiotech_asis/PLAN.md` says `stop at 8760 hours`. The port was written to say only
+  what the file actually contains, so the golden is stale by design. Reproduced at `1a6c43a` in a
+  detached worktree, where it fails too (first on line 5, which records an absolute path, then on
+  the same row), so it predates this pass. Left as a decision - regenerate the golden or widen the
+  parity allowance - and `README.md` section 5 now says 54 of 55 instead of claiming a green suite.
 - Neither `.alp` was touched: both hashes still match the values recorded two sections above
   (`F6CA16FF...CF38D38` and `013F4E17...DBD1CF`). Gates G1 and G2 remain open, and section 10 rows
   1, 2, 3 and 6 remain open by design.
