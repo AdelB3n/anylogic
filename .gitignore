@@ -1,0 +1,28 @@
+# AnyLogic save-time backups. templates/ is read-only reference material, so a
+# .alp.bak next to an .alp is debris left by the AnyLogic editor, never content.
+# Note that the pipeline writes these too: app/alpdoc.py saves <target>.bak,
+# app/cli.py has --no-backup, app/docs.py skips them, and
+# scripts/Get-AlpInventory.ps1 excludes them, so nothing reads one as input.
+*.bak
+
+# AnyLogic runtime and project debris
+cache/
+~$*
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor and OS
+.idea/
+.vscode/
+Thumbs.db
+
+# One deliberate exception: this JVM crash dump is cited as evidence in
+# generated/Supermarket/VALIDATION.md (a host out-of-memory launch, not a model
+# defect), so it is published on purpose. Delete both if that claim is dropped.
+!generated/Supermarket/hs_err_pid15772.log
+
