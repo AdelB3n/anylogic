@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Geometry for generated models. This is data, not code: change the numbers here instead
+  of editing utilities/layout.py, exactly like every other decision the generator makes
+  comes from a file.
+
+  Units are AnyLogic scene pixels. A flow is laid out left to right: a block's column is
+  the length of the longest chain that reaches it, so the result is deterministic and
+  re-running the generator never moves a block.
+
+    originX / originY   top left corner of the first flow block
+    columnStep          horizontal distance between flow steps
+    rowStep             vertical distance between blocks that share a column
+    pools.originY       pools sit below the flow, one per row
+-->
+<layout version="1">
+  <flow originX="40" originY="40" columnStep="180" rowStep="90"/>
+  <pools originX="40" originY="260" rowStep="60"/>
+</layout>

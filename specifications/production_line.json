@@ -1,0 +1,36 @@
+
+{
+  "project_name": "ProductionLine",
+  "simulation_type": "process_modeling",
+  "time_unit": "minutes",
+  "description": "A manufacturing production line",
+  "entities": [
+    {
+      "name": "Product",
+      "arrival_rate_per_hour": 30
+    }
+  ],
+  "resources": [
+    {
+      "name": "Machine",
+      "capacity": 2
+    }
+  ],
+  "processes": [
+    {
+      "name": "Production",
+      "type": "service",
+      "processing_time_minutes": 3
+    }
+  ],
+  "outputs": [
+    "throughput",
+    "average_waiting_time",
+    "machine_utilization",
+    "average_cycle_time"
+  ],
+  "simulation": {
+    "duration_minutes": 480,
+    "replications": 10
+  }
+}

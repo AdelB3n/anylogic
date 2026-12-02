@@ -1,0 +1,210 @@
+﻿{
+    "Conveyor":  {
+                     "class":  "Conveyor",
+                     "declaredSource":  [
+                                            "in"
+                                        ],
+                     "declaredTarget":  [
+                                            "out"
+                                        ],
+                     "allPorts":  [
+                                      "in",
+                                      "out"
+                                  ]
+                 },
+    "Delay":  {
+                  "class":  "Delay",
+                  "declaredSource":  [
+                                         "in"
+                                     ],
+                  "declaredTarget":  [
+                                         "out"
+                                     ],
+                  "allPorts":  [
+                                   "in",
+                                   "out"
+                               ]
+              },
+    "MoveTo":  {
+                   "class":  "MoveTo",
+                   "declaredSource":  [
+                                          "in"
+                                      ],
+                   "declaredTarget":  [
+                                          "out",
+                                          "in"
+                                      ],
+                   "allPorts":  [
+                                    "in",
+                                    "out"
+                                ]
+               },
+    "PedGoTo":  {
+                    "class":  "PedGoTo",
+                    "declaredSource":  [
+                                           "in"
+                                       ],
+                    "declaredTarget":  [
+                                           "out"
+                                       ],
+                    "allPorts":  [
+                                     "in",
+                                     "out"
+                                 ]
+                },
+    "PedSelectOutput":  {
+                            "class":  "PedSelectOutput",
+                            "declaredSource":  [
+                                                   "in",
+                                                   "out1"
+                                               ],
+                            "declaredTarget":  [
+                                                   "out2"
+                                               ],
+                            "allPorts":  [
+                                             "in",
+                                             "out1",
+                                             "out2"
+                                         ]
+                        },
+    "PedService":  {
+                       "class":  "PedService",
+                       "declaredSource":  [
+                                              "in"
+                                          ],
+                       "declaredTarget":  [
+                                              "out",
+                                              "in"
+                                          ],
+                       "allPorts":  [
+                                        "in",
+                                        "out"
+                                    ]
+                   },
+    "PedSink":  {
+                    "class":  "PedSink",
+                    "declaredSource":  [
+                                           "in"
+                                       ],
+                    "declaredTarget":  [
+
+                                       ],
+                    "allPorts":  [
+                                     "in"
+                                 ]
+                },
+    "PedSource":  {
+                      "class":  "PedSource",
+                      "declaredSource":  [
+
+                                         ],
+                      "declaredTarget":  [
+                                             "out"
+                                         ],
+                      "allPorts":  [
+                                       "out"
+                                   ]
+                  },
+    "PedWait":  {
+                    "class":  "PedWait",
+                    "declaredSource":  [
+                                           "in"
+                                       ],
+                    "declaredTarget":  [
+                                           "out"
+                                       ],
+                    "allPorts":  [
+                                     "in",
+                                     "out"
+                                 ]
+                },
+    "Queue":  {
+                  "class":  "Queue",
+                  "declaredSource":  [
+                                         "in"
+                                     ],
+                  "declaredTarget":  [
+                                         "out"
+                                     ],
+                  "allPorts":  [
+                                   "in",
+                                   "out"
+                               ]
+              },
+    "RackPick":  {
+                     "class":  "RackPick",
+                     "declaredSource":  [
+                                            "in"
+                                        ],
+                     "declaredTarget":  [
+                                            "out"
+                                        ],
+                     "allPorts":  [
+                                      "in",
+                                      "out"
+                                  ]
+                 },
+    "RackStore":  {
+                      "class":  "RackStore",
+                      "declaredSource":  [
+                                             "in"
+                                         ],
+                      "declaredTarget":  [
+                                             "out"
+                                         ],
+                      "allPorts":  [
+                                       "in",
+                                       "out"
+                                   ]
+                  },
+    "Release":  {
+                    "class":  "Release",
+                    "declaredSource":  [
+                                           "in"
+                                       ],
+                    "declaredTarget":  [
+                                           "out"
+                                       ],
+                    "allPorts":  [
+                                     "in",
+                                     "out"
+                                 ]
+                },
+    "Seize":  {
+                  "class":  "Seize",
+                  "declaredSource":  [
+                                         "in"
+                                     ],
+                  "declaredTarget":  [
+                                         "out"
+                                     ],
+                  "allPorts":  [
+                                   "in",
+                                   "out"
+                               ]
+              },
+    "Sink":  {
+                 "class":  "Sink",
+                 "declaredSource":  [
+                                        "in"
+                                    ],
+                 "declaredTarget":  [
+
+                                    ],
+                 "allPorts":  [
+                                  "in"
+                              ]
+             },
+    "Source":  {
+                   "class":  "Source",
+                   "declaredSource":  [
+                                          "out"
+                                      ],
+                   "declaredTarget":  [
+                                          "out"
+                                      ],
+                   "allPorts":  [
+                                    "out"
+                                ]
+               }
+}

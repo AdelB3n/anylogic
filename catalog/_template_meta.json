@@ -1,0 +1,141 @@
+﻿{
+    "generatedAt":  "2026-12-02T15:20:11",
+    "generatedBy":  "Build-Catalog.ps1",
+    "note":  "Provenance of every template. Re-run Get-AlpInventory.ps1 + Build-Catalog.ps1 after any template change.",
+    "declarationKinds":  {
+                             "Parameter":  10
+                         },
+    "templates":  [
+                      {
+                          "id":  "agent_based/agent_based/agent_based",
+                          "name":  "agent based.alp",
+                          "file":  "agent_based\\agent based\\agent based.alp",
+                          "sha256":  "FC56FF56B605270E6D889315B5BBEBC68A37B1B31D8C1320E2D375FC8FBFF801",
+                          "sizeKB":  12.9,
+                          "lastWrite":  "2026-12-02",
+                          "anylogicVersion":  "8.9.10.202609231424",
+                          "alpVersion":  "8.9.10",
+                          "timeUnit":  "Second",
+                          "javaPackage":  "agent_based",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors"
+                                        ],
+                          "families":  [
+
+                                       ],
+                          "sidecarAssets":  [
+
+                                            ]
+                      },
+                      {
+                          "id":  "airoport/airoport",
+                          "name":  "Airoport.alp",
+                          "file":  "Airoport\\Airoport.alp",
+                          "sha256":  "42D2FF0EBADAA399AC2372B2F9B5C6661A0B4A0DB1A5678D214FBCF3C94BCBF6",
+                          "sizeKB":  104.9,
+                          "lastWrite":  "2023-05-26",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "timeUnit":  "Minute",
+                          "javaPackage":  "airoport",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors",
+                                            "com.anylogic.libraries.pedestrian"
+                                        ],
+                          "families":  [
+                                           "pedestrian-library"
+                                       ],
+                          "sidecarAssets":  [
+                                                "terminal.png"
+                                            ]
+                      },
+                      {
+                          "id":  "job_shop/job_shop",
+                          "name":  "JOB SHOP.alp",
+                          "file":  "JOB SHOP\\JOB SHOP.alp",
+                          "sha256":  "E1C11D4A6ADD2CEEE0B5CED1A460FB40D0D4B1BEAAC5447B6EFEEAB4DF77860F",
+                          "sizeKB":  185.8,
+                          "lastWrite":  "2023-05-24",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "timeUnit":  "Minute",
+                          "javaPackage":  "job_shop",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors",
+                                            "com.anylogic.libraries.modules.rack_system_module",
+                                            "com.anylogic.libraries.material_handling",
+                                            "com.anylogic.libraries.processmodeling"
+                                        ],
+                          "families":  [
+                                           "process-library"
+                                       ],
+                          "sidecarAssets":  [
+                                                "layout.png"
+                                            ]
+                      },
+                      {
+                          "id":  "market/market",
+                          "name":  "market.alp",
+                          "file":  "market\\market.alp",
+                          "sha256":  "19409726301FE38F5DB67165E262EE13B62E22E36A9C182E9BFF36973D75BC4C",
+                          "sizeKB":  34.4,
+                          "lastWrite":  "2023-05-30",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "timeUnit":  "Second",
+                          "javaPackage":  "market",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors"
+                                        ],
+                          "families":  [
+                                           "model-local"
+                                       ],
+                          "sidecarAssets":  [
+
+                                            ]
+                      },
+                      {
+                          "id":  "smallfactory/smallfactory",
+                          "name":  "smallfactory.alp",
+                          "file":  "smallfactory\\smallfactory.alp",
+                          "sha256":  "22C33D32B247F7D68592839998766580F9CAD547804D5E077E399CE9FDB060C3",
+                          "sizeKB":  51.5,
+                          "lastWrite":  "2024-10-05",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "timeUnit":  "Second",
+                          "javaPackage":  "smallfactory",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors",
+                                            "com.anylogic.libraries.processmodeling"
+                                        ],
+                          "families":  [
+                                           "process-library"
+                                       ],
+                          "sidecarAssets":  [
+                                                "smallFactoryLayout.png"
+                                            ]
+                      },
+                      {
+                          "id":  "wom/wom",
+                          "name":  "WOM.alp",
+                          "file":  "WOM\\WOM.alp",
+                          "sha256":  "17451A21AFD18F0148A7F003F6A3534AD2D9CCDA3212476E4E762B7AF57200CA",
+                          "sizeKB":  53.8,
+                          "lastWrite":  "2023-05-30",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "timeUnit":  "Minute",
+                          "javaPackage":  "wom",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors"
+                                        ],
+                          "families":  [
+                                           "model-local"
+                                       ],
+                          "sidecarAssets":  [
+
+                                            ]
+                      }
+                  ]
+}

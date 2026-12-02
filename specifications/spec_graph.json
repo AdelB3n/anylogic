@@ -1,0 +1,881 @@
+﻿{
+    "generatedAt":  "2026-12-02T01:20:57",
+    "generator":  "Get-SpecGraph.ps1",
+    "source":  "C:\\Users\\ShkoupPc\\Documents\\management engineering BG\\OM\\TelaioTech_Assignment\\04_AnyLogic\\AnyLogic_model_specification.md",
+    "sourceSha256":  "9E7DC7E0BF8B1C94FB52154ABB38FCAB2E32ECE9912E950DB3FD39060AA8EE0D",
+    "settings":  {
+                     "timeUnit":  "hours",
+                     "modelTimeHours":  8760,
+                     "seed":  "12345",
+                     "horizon":  "12 months = 365 calendar days = 2 040 working hours",
+                     "rows":  [
+                                  {
+                                      "setting":  "Model time unit",
+                                      "value":  "hours",
+                                      "where":  "Project properties"
+                                  },
+                                  {
+                                      "setting":  "Model time",
+                                      "value":  "8 760 hours (12 calendar months)",
+                                      "where":  "`Main` → Simulation: Stop at specified time"
+                                  },
+                                  {
+                                      "setting":  "Observation horizon",
+                                      "value":  "12 months = 365 calendar days = 2 040 working hours",
+                                      "where":  null
+                                  },
+                                  {
+                                      "setting":  "Random seed",
+                                      "value":  "fixed (e.g. 12345) for reproducibility",
+                                      "where":  "Simulation experiment"
+                                  },
+                                  {
+                                      "setting":  "Frame",
+                                      "value":  "none needed, but lay the blocks left → right",
+                                      "where":  null
+                                  }
+                              ]
+                 },
+    "agentTypes":  [
+                       {
+                           "name":  "Order",
+                           "parameters":  [
+                                              {
+                                                  "name":  "id",
+                                                  "type":  "int",
+                                                  "purpose":  "progressive order number"
+                                              },
+                                              {
+                                                  "name":  "reworkType",
+                                                  "type":  "int",
+                                                  "purpose":  "1 = wiring, 2 = mechanical, 3 = software, 4 = leaks, 5 = documentation"
+                                              }
+                                          ]
+                       }
+                   ],
+    "pools":  [
+                  {
+                      "name":  "Planner",
+                      "capacity":  1,
+                      "capacityText":  "1",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "used by openOrder, verifyOrder, shortageManagement"
+                  },
+                  {
+                      "name":  "WarehouseOperators",
+                      "capacity":  2,
+                      "capacityText":  "2",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  null
+                  },
+                  {
+                      "name":  "MachiningOperators",
+                      "capacity":  6,
+                      "capacityText":  "6",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  null
+                  },
+                  {
+                      "name":  "PaintingBooth",
+                      "capacity":  1,
+                      "capacityText":  "1",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "has failures/repairs (see §6)"
+                  },
+                  {
+                      "name":  "Painter",
+                      "capacity":  1,
+                      "capacityText":  "1",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "assumed, see assumption A4"
+                  },
+                  {
+                      "name":  "PreassemblyOperators",
+                      "capacity":  5,
+                      "capacityText":  "5",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "also performs the leak rework"
+                  },
+                  {
+                      "name":  "Assemblers",
+                      "capacity":  10,
+                      "capacityText":  "10",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "also performs the mechanical rework"
+                  },
+                  {
+                      "name":  "Electricians",
+                      "capacity":  4,
+                      "capacityText":  "4",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "also performs the wiring rework"
+                  },
+                  {
+                      "name":  "AutomationTechs",
+                      "capacity":  2,
+                      "capacityText":  "2",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "also performs the software rework"
+                  },
+                  {
+                      "name":  "Testers",
+                      "capacity":  2,
+                      "capacityText":  "2",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  "also performs the documentation rework"
+                  },
+                  {
+                      "name":  "LogisticsOperators",
+                      "capacity":  2,
+                      "capacityText":  "2",
+                      "shift":  "workShift",
+                      "shiftText":  "`workShift`",
+                      "notes":  null
+                  },
+                  {
+                      "name":  "MaintenanceTechnician",
+                      "capacity":  1,
+                      "capacityText":  "1",
+                      "shift":  null,
+                      "shiftText":  "none",
+                      "notes":  "repairs the booth beyond working hours"
+                  }
+              ],
+    "blocks":  [
+                   {
+                       "index":  1,
+                       "type":  "Source",
+                       "name":  "orderRelease",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "see §5"
+                   },
+                   {
+                       "index":  2,
+                       "type":  "Service",
+                       "name":  "openOrder",
+                       "pools":  [
+                                     "Planner"
+                                 ],
+                       "poolsText":  "`Planner`",
+                       "delay":  "triangular(0.5, 1, 1.5)",
+                       "delayText":  "`triangular(0.5, 1, 1.5)`"
+                   },
+                   {
+                       "index":  3,
+                       "type":  "Service",
+                       "name":  "verifyOrder",
+                       "pools":  [
+                                     "Planner"
+                                 ],
+                       "poolsText":  "`Planner`",
+                       "delay":  "triangular(2, 3, 4)",
+                       "delayText":  "`triangular(2, 3, 4)`"
+                   },
+                   {
+                       "index":  4,
+                       "type":  "SelectOutput",
+                       "name":  "dataComplete",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "p(true) = 0.18"
+                   },
+                   {
+                       "index":  5,
+                       "type":  "Service",
+                       "name":  "checkMaterial",
+                       "pools":  [
+                                     "WarehouseOperators"
+                                 ],
+                       "poolsText":  "`WarehouseOperators`",
+                       "delay":  "triangular(6, 10, 14)",
+                       "delayText":  "`triangular(6, 10, 14)`"
+                   },
+                   {
+                       "index":  6,
+                       "type":  "SelectOutput",
+                       "name":  "kitComplete",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "p(true) = 0.54"
+                   },
+                   {
+                       "index":  7,
+                       "type":  "Service",
+                       "name":  "shortage",
+                       "pools":  [
+                                     "Planner"
+                                 ],
+                       "poolsText":  "`Planner`",
+                       "delay":  "uniform(2, 6)",
+                       "delayText":  "`uniform(2, 6)`"
+                   },
+                   {
+                       "index":  8,
+                       "type":  "Split",
+                       "name":  "splitParallel",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "2 copies"
+                   },
+                   {
+                       "index":  9,
+                       "type":  "Service",
+                       "name":  "framePrep",
+                       "pools":  [
+                                     "MachiningOperators"
+                                 ],
+                       "poolsText":  "`MachiningOperators`",
+                       "delay":  "triangular(14, 18, 22)",
+                       "delayText":  "`triangular(14, 18, 22)`"
+                   },
+                   {
+                       "index":  10,
+                       "type":  "Service",
+                       "name":  "painting",
+                       "pools":  [
+                                     "PaintingBooth",
+                                     "Painter"
+                                 ],
+                       "poolsText":  "`PaintingBooth` + `Painter`",
+                       "delay":  "uniform(6, 10)",
+                       "delayText":  "`uniform(6, 10)`"
+                   },
+                   {
+                       "index":  11,
+                       "type":  "Service",
+                       "name":  "modulePrep",
+                       "pools":  [
+                                     "PreassemblyOperators"
+                                 ],
+                       "poolsText":  "`PreassemblyOperators`",
+                       "delay":  "triangular(24, 30, 36)",
+                       "delayText":  "`triangular(24, 30, 36)`"
+                   },
+                   {
+                       "index":  12,
+                       "type":  "Combine",
+                       "name":  "joinAssembly",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "AND join, 2 inputs"
+                   },
+                   {
+                       "index":  13,
+                       "type":  "Service",
+                       "name":  "finalAssembly",
+                       "pools":  [
+                                     "Assemblers"
+                                 ],
+                       "poolsText":  "`Assemblers`",
+                       "delay":  "triangular(56, 68, 80)",
+                       "delayText":  "`triangular(56, 68, 80)`"
+                   },
+                   {
+                       "index":  14,
+                       "type":  "Service",
+                       "name":  "electrical",
+                       "pools":  [
+                                     "Electricians"
+                                 ],
+                       "poolsText":  "`Electricians`",
+                       "delay":  "uniform(36, 52)",
+                       "delayText":  "`uniform(36, 52)`"
+                   },
+                   {
+                       "index":  15,
+                       "type":  "Service",
+                       "name":  "software",
+                       "pools":  [
+                                     "AutomationTechs"
+                                 ],
+                       "poolsText":  "`AutomationTechs`",
+                       "delay":  "triangular(6, 8, 10)",
+                       "delayText":  "`triangular(6, 8, 10)`"
+                   },
+                   {
+                       "index":  16,
+                       "type":  "Service",
+                       "name":  "fat",
+                       "pools":  [
+                                     "Testers"
+                                 ],
+                       "poolsText":  "`Testers`",
+                       "delay":  "triangular(14, 18, 22)",
+                       "delayText":  "`triangular(14, 18, 22)`"
+                   },
+                   {
+                       "index":  17,
+                       "type":  "SelectOutput",
+                       "name":  "fatPassed",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "p(true = rework) = 0.15"
+                   },
+                   {
+                       "index":  18,
+                       "type":  "SelectOutput",
+                       "name":  "reworkTypeSplit",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "29 / 42 / 13 / 10 / 6"
+                   },
+                   {
+                       "index":  19,
+                       "type":  "Service",
+                       "name":  "reworkWiring",
+                       "pools":  [
+                                     "Electricians"
+                                 ],
+                       "poolsText":  "`Electricians`",
+                       "delay":  "triangular(6, 9, 12)",
+                       "delayText":  "`triangular(6, 9, 12)`"
+                   },
+                   {
+                       "index":  20,
+                       "type":  "Service",
+                       "name":  "reworkMechanical",
+                       "pools":  [
+                                     "Assemblers"
+                                 ],
+                       "poolsText":  "`Assemblers`",
+                       "delay":  "triangular(8, 12, 16)",
+                       "delayText":  "`triangular(8, 12, 16)`"
+                   },
+                   {
+                       "index":  21,
+                       "type":  "Service",
+                       "name":  "reworkSoftware",
+                       "pools":  [
+                                     "AutomationTechs"
+                                 ],
+                       "poolsText":  "`AutomationTechs`",
+                       "delay":  "uniform(3, 7)",
+                       "delayText":  "`uniform(3, 7)`"
+                   },
+                   {
+                       "index":  22,
+                       "type":  "Service",
+                       "name":  "reworkLeaks",
+                       "pools":  [
+                                     "PreassemblyOperators"
+                                 ],
+                       "poolsText":  "`PreassemblyOperators`",
+                       "delay":  "triangular(4, 6, 8)",
+                       "delayText":  "`triangular(4, 6, 8)`"
+                   },
+                   {
+                       "index":  23,
+                       "type":  "Service",
+                       "name":  "reworkDocs",
+                       "pools":  [
+                                     "Testers"
+                                 ],
+                       "poolsText":  "`Testers`",
+                       "delay":  "uniform(3, 5)",
+                       "delayText":  "`uniform(3, 5)`"
+                   },
+                   {
+                       "index":  24,
+                       "type":  "Service",
+                       "name":  "shipment",
+                       "pools":  [
+                                     "LogisticsOperators"
+                                 ],
+                       "poolsText":  "`LogisticsOperators`",
+                       "delay":  "triangular(8, 12, 16)",
+                       "delayText":  "`triangular(8, 12, 16)`"
+                   },
+                   {
+                       "index":  25,
+                       "type":  "SelectOutput",
+                       "name":  "packagingOk",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  "p(true = repeat) = 0.12"
+                   },
+                   {
+                       "index":  26,
+                       "type":  "Sink",
+                       "name":  "shipped",
+                       "pools":  [
+
+                                 ],
+                       "poolsText":  null,
+                       "delay":  null,
+                       "delayText":  null
+                   }
+               ],
+    "blockTypes":  {
+                       "Source":  1,
+                       "Service":  17,
+                       "SelectOutput":  5,
+                       "Split":  1,
+                       "Combine":  1,
+                       "Sink":  1
+                   },
+    "connections":  [
+                        {
+                            "from":  "orderRelease",
+                            "to":  "openOrder",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "orderRelease → openOrder → verifyOrder → dataComplete"
+                        },
+                        {
+                            "from":  "openOrder",
+                            "to":  "verifyOrder",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "orderRelease → openOrder → verifyOrder → dataComplete"
+                        },
+                        {
+                            "from":  "verifyOrder",
+                            "to":  "dataComplete",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "orderRelease → openOrder → verifyOrder → dataComplete"
+                        },
+                        {
+                            "from":  "dataComplete",
+                            "to":  "openOrder",
+                            "condition":  "true",
+                            "probability":  0.18,
+                            "copy":  null,
+                            "comment":  "order-data loop",
+                            "sourceLine":  "dataComplete  --true (0.18)--\u003e openOrder            // order-data loop"
+                        },
+                        {
+                            "from":  "dataComplete",
+                            "to":  "checkMaterial",
+                            "condition":  "false",
+                            "probability":  0.82,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "dataComplete  --false (0.82)--\u003e checkMaterial"
+                        },
+                        {
+                            "from":  "checkMaterial",
+                            "to":  "kitComplete",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "checkMaterial → kitComplete"
+                        },
+                        {
+                            "from":  "kitComplete",
+                            "to":  "splitParallel",
+                            "condition":  "true",
+                            "probability":  0.54,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "kitComplete   --true (0.54)--\u003e splitParallel"
+                        },
+                        {
+                            "from":  "kitComplete",
+                            "to":  "shortage",
+                            "condition":  "false",
+                            "probability":  0.46,
+                            "copy":  null,
+                            "comment":  "shortage loop",
+                            "sourceLine":  "kitComplete   --false (0.46)--\u003e shortage → checkMaterial   // shortage loop"
+                        },
+                        {
+                            "from":  "shortage",
+                            "to":  "checkMaterial",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  "shortage loop",
+                            "sourceLine":  "kitComplete   --false (0.46)--\u003e shortage → checkMaterial   // shortage loop"
+                        },
+                        {
+                            "from":  "splitParallel",
+                            "to":  "framePrep",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  "1",
+                            "comment":  null,
+                            "sourceLine":  "splitParallel (copy 1) → framePrep → painting → joinAssembly"
+                        },
+                        {
+                            "from":  "framePrep",
+                            "to":  "painting",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "splitParallel (copy 1) → framePrep → painting → joinAssembly"
+                        },
+                        {
+                            "from":  "painting",
+                            "to":  "joinAssembly",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "splitParallel (copy 1) → framePrep → painting → joinAssembly"
+                        },
+                        {
+                            "from":  "splitParallel",
+                            "to":  "modulePrep",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  "2",
+                            "comment":  null,
+                            "sourceLine":  "splitParallel (copy 2) → modulePrep → joinAssembly"
+                        },
+                        {
+                            "from":  "modulePrep",
+                            "to":  "joinAssembly",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "splitParallel (copy 2) → modulePrep → joinAssembly"
+                        },
+                        {
+                            "from":  "joinAssembly",
+                            "to":  "finalAssembly",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "joinAssembly → finalAssembly → electrical → software → fat → fatPassed"
+                        },
+                        {
+                            "from":  "finalAssembly",
+                            "to":  "electrical",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "joinAssembly → finalAssembly → electrical → software → fat → fatPassed"
+                        },
+                        {
+                            "from":  "electrical",
+                            "to":  "software",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "joinAssembly → finalAssembly → electrical → software → fat → fatPassed"
+                        },
+                        {
+                            "from":  "software",
+                            "to":  "fat",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "joinAssembly → finalAssembly → electrical → software → fat → fatPassed"
+                        },
+                        {
+                            "from":  "fat",
+                            "to":  "fatPassed",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "joinAssembly → finalAssembly → electrical → software → fat → fatPassed"
+                        },
+                        {
+                            "from":  "fatPassed",
+                            "to":  "reworkTypeSplit",
+                            "condition":  "true",
+                            "probability":  0.15,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "fatPassed     --true (0.15)--\u003e reworkTypeSplit"
+                        },
+                        {
+                            "from":  "fatPassed",
+                            "to":  "shipment",
+                            "condition":  "false",
+                            "probability":  0.85,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "fatPassed     --false (0.85)--\u003e shipment"
+                        },
+                        {
+                            "from":  "reworkTypeSplit",
+                            "to":  "reworkWiring",
+                            "condition":  null,
+                            "probability":  0.29,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --29%--\u003e reworkWiring     → fat"
+                        },
+                        {
+                            "from":  "reworkWiring",
+                            "to":  "fat",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --29%--\u003e reworkWiring     → fat"
+                        },
+                        {
+                            "from":  "reworkTypeSplit",
+                            "to":  "reworkMechanical",
+                            "condition":  null,
+                            "probability":  0.42,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --42%--\u003e reworkMechanical → fat"
+                        },
+                        {
+                            "from":  "reworkMechanical",
+                            "to":  "fat",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --42%--\u003e reworkMechanical → fat"
+                        },
+                        {
+                            "from":  "reworkTypeSplit",
+                            "to":  "reworkSoftware",
+                            "condition":  null,
+                            "probability":  0.13,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --13%--\u003e reworkSoftware   → fat"
+                        },
+                        {
+                            "from":  "reworkSoftware",
+                            "to":  "fat",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --13%--\u003e reworkSoftware   → fat"
+                        },
+                        {
+                            "from":  "reworkTypeSplit",
+                            "to":  "reworkLeaks",
+                            "condition":  null,
+                            "probability":  0.1,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --10%--\u003e reworkLeaks      → fat"
+                        },
+                        {
+                            "from":  "reworkLeaks",
+                            "to":  "fat",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --10%--\u003e reworkLeaks      → fat"
+                        },
+                        {
+                            "from":  "reworkTypeSplit",
+                            "to":  "reworkDocs",
+                            "condition":  null,
+                            "probability":  0.06,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --6%--\u003e  reworkDocs       → fat"
+                        },
+                        {
+                            "from":  "reworkDocs",
+                            "to":  "fat",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "reworkTypeSplit --6%--\u003e  reworkDocs       → fat"
+                        },
+                        {
+                            "from":  "shipment",
+                            "to":  "packagingOk",
+                            "condition":  null,
+                            "probability":  null,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "shipment → packagingOk"
+                        },
+                        {
+                            "from":  "packagingOk",
+                            "to":  "shipment",
+                            "condition":  "true",
+                            "probability":  0.12,
+                            "copy":  null,
+                            "comment":  "12% repacked in full",
+                            "sourceLine":  "packagingOk   --true (0.12)--\u003e shipment       // 12% repacked in full"
+                        },
+                        {
+                            "from":  "packagingOk",
+                            "to":  "shipped",
+                            "condition":  "false",
+                            "probability":  0.88,
+                            "copy":  null,
+                            "comment":  null,
+                            "sourceLine":  "packagingOk   --false (0.88)--\u003e shipped"
+                        }
+                    ],
+    "experiments":  [
+                        {
+                            "id":  "E1",
+                            "type":  "Simulation",
+                            "settings":  "seed 12345, stop at t = 8 760 h",
+                            "purpose":  "AS-IS benchmark"
+                        },
+                        {
+                            "id":  "E2",
+                            "type":  "Parameter variation",
+                            "settings":  "`demandRate` from 20 to 40 machines/month (interarrival from 8.5 h to 4.25 h)",
+                            "purpose":  "saturation curve; shows the plant saturates at ≈15 machines/month"
+                        },
+                        {
+                            "id":  "E3",
+                            "type":  "Parameter variation",
+                            "settings":  "`pDataComplete` 0.18→0.02, `pKitComplete` 0.54→0.90, `pRework` 0.15→0.06",
+                            "purpose":  "value of the quality and material-flow actions"
+                        },
+                        {
+                            "id":  "E4",
+                            "type":  "Comparative",
+                            "settings":  "AS-IS model vs FUTURE model (see §9)",
+                            "purpose":  "validation of the future state"
+                        }
+                    ],
+    "consistency":  {
+                        "blockCount":  26,
+                        "connectionCount":  34,
+                        "unknownEndpoints":  [
+
+                                             ],
+                        "blocksWithNoLink":  [
+
+                                             ]
+                    },
+    "sections":  [
+                     {
+                         "number":  null,
+                         "title":  "AnyLogic model — build specification",
+                         "lineFrom":  2,
+                         "lineTo":  13,
+                         "text":  "# AnyLogic model — build specification\n\n**Case:** TelaioTech S.p.A. — Operations flow improvement\n**File to produce:** `TelaioTech_ASIS.alp` and `TelaioTech_FUTURE.alp`\n**Software:** AnyLogic 8.x, Process Modelling Library (PML)\n\nThis document contains everything needed to build the model block by block. Every\nnumber here is the same number used in the Excel workbook\n(`TelaioTech_VSM_calculations.xlsx`) and in the presentation, so the simulation\noutput must agree with the analytical benchmark.\n\n---\n"
+                     },
+                     {
+                         "number":  "1",
+                         "title":  "General settings",
+                         "lineFrom":  15,
+                         "lineTo":  40,
+                         "text":  "## 1. General settings\n\n| Setting | Value | Where |\n|---|---|---|\n| Model time unit | **hours** | Project properties |\n| Model time | 8 760 hours (12 calendar months) | `Main` → Simulation: Stop at specified time |\n| Observation horizon | 12 months = 365 calendar days = 2 040 working hours | — |\n| Random seed | fixed (e.g. 12345) for reproducibility | Simulation experiment |\n| Frame | none needed, but lay the blocks left → right | — |\n\n### 1.1 Working calendar (Schedule object)\n\nCreate a Schedule named `workShift`:\n\n* Type: **Table**\n* Rows: Monday → Friday\n* Intervals: `08:00 – 12:00` and `13:00 – 17:00`\n* Saturday, Sunday: no intervals\n\nApply it as **Default shift** to every ResourcePool **except** `MaintenanceTechnician`.\n\n\u003e **Why the maintenance technician has no shift:** the case states that restoration\n\u003e and routine maintenance already started during the shift may continue beyond\n\u003e 17:00. A pool without a shift is always available, which reproduces this rule.\n\n---\n"
+                     },
+                     {
+                         "number":  "2",
+                         "title":  "Agent type",
+                         "lineFrom":  42,
+                         "lineTo":  53,
+                         "text":  "## 2. Agent type\n\nCreate an agent type `Order` with parameters:\n\n| Parameter | Type | Purpose |\n|---|---|---|\n| `id` | int | progressive order number |\n| `reworkType` | int | 1 = wiring, 2 = mechanical, 3 = software, 4 = leaks, 5 = documentation |\n\nIn the `Source` block set **Agent type** = `Order` and leave the other fields default.\n\n---\n"
+                     },
+                     {
+                         "number":  "3",
+                         "title":  "ResourcePools",
+                         "lineFrom":  55,
+                         "lineTo":  74,
+                         "text":  "## 3. ResourcePools\n\n| Name | Capacity | Shift | Notes |\n|---|---|---|---|\n| `Planner` | 1 | `workShift` | used by openOrder, verifyOrder, shortageManagement |\n| `WarehouseOperators` | 2 | `workShift` | |\n| `MachiningOperators` | 6 | `workShift` | |\n| `PaintingBooth` | 1 | `workShift` | **has failures/repairs** (see §6) |\n| `Painter` | 1 | `workShift` | assumed, see assumption A4 |\n| `PreassemblyOperators` | 5 | `workShift` | also performs the leak rework |\n| `Assemblers` | 10 | `workShift` | also performs the mechanical rework |\n| `Electricians` | 4 | `workShift` | also performs the wiring rework |\n| `AutomationTechs` | 2 | `workShift` | also performs the software rework |\n| `Testers` | 2 | `workShift` | also performs the documentation rework |\n| `LogisticsOperators` | 2 | `workShift` | |\n| `MaintenanceTechnician` | 1 | **none** | repairs the booth beyond working hours |\n\nSet *Resource unit* capacity to 1 in every `Service`/`Seize` block that uses these pools.\n\n---\n"
+                     },
+                     {
+                         "number":  "4",
+                         "title":  "Flowchart",
+                         "lineFrom":  76,
+                         "lineTo":  161,
+                         "text":  "## 4. Flowchart\n\nBuild this sequence in `Main`. Time values are delays of the `Service` blocks.\n\n| # | Block type | Name | Resource pool(s) | Delay time |\n|---|---|---|---|---|\n| 1 | Source | `orderRelease` | — | see §5 |\n| 2 | Service | `openOrder` | `Planner` | `triangular(0.5, 1, 1.5)` |\n| 3 | Service | `verifyOrder` | `Planner` | `triangular(2, 3, 4)` |\n| 4 | SelectOutput | `dataComplete` | — | p(true) = **0.18** |\n| 5 | Service | `checkMaterial` | `WarehouseOperators` | `triangular(6, 10, 14)` |\n| 6 | SelectOutput | `kitComplete` | — | p(true) = **0.54** |\n| 7 | Service | `shortage` | `Planner` | `uniform(2, 6)` |\n| 8 | Split | `splitParallel` | — | 2 copies |\n| 9 | Service | `framePrep` | `MachiningOperators` | `triangular(14, 18, 22)` |\n| 10 | Service | `painting` | `PaintingBooth` + `Painter` | `uniform(6, 10)` |\n| 11 | Service | `modulePrep` | `PreassemblyOperators` | `triangular(24, 30, 36)` |\n| 12 | Combine | `joinAssembly` | — | AND join, 2 inputs |\n| 13 | Service | `finalAssembly` | `Assemblers` | `triangular(56, 68, 80)` |\n| 14 | Service | `electrical` | `Electricians` | `uniform(36, 52)` |\n| 15 | Service | `software` | `AutomationTechs` | `triangular(6, 8, 10)` |\n| 16 | Service | `fat` | `Testers` | `triangular(14, 18, 22)` |\n| 17 | SelectOutput | `fatPassed` | — | p(true = rework) = **0.15** |\n| 18 | SelectOutput | `reworkTypeSplit` | — | 29 / 42 / 13 / 10 / 6 |\n| 19 | Service | `reworkWiring` | `Electricians` | `triangular(6, 9, 12)` |\n| 20 | Service | `reworkMechanical` | `Assemblers` | `triangular(8, 12, 16)` |\n| 21 | Service | `reworkSoftware` | `AutomationTechs` | `uniform(3, 7)` |\n| 22 | Service | `reworkLeaks` | `PreassemblyOperators` | `triangular(4, 6, 8)` |\n| 23 | Service | `reworkDocs` | `Testers` | `uniform(3, 5)` |\n| 24 | Service | `shipment` | `LogisticsOperators` | `triangular(8, 12, 16)` |\n| 25 | SelectOutput | `packagingOk` | — | p(true = repeat) = **0.12** |\n| 26 | Sink | `shipped` | — | — |\n\n### 4.1 Connections (including the loops)\n\n```\norderRelease → openOrder → verifyOrder → dataComplete\ndataComplete  --true (0.18)--\u003e openOrder            // order-data loop\ndataComplete  --false (0.82)--\u003e checkMaterial\ncheckMaterial → kitComplete\nkitComplete   --true (0.54)--\u003e splitParallel\nkitComplete   --false (0.46)--\u003e shortage → checkMaterial   // shortage loop\nsplitParallel (copy 1) → framePrep → painting → joinAssembly\nsplitParallel (copy 2) → modulePrep → joinAssembly\njoinAssembly → finalAssembly → electrical → software → fat → fatPassed\nfatPassed     --true (0.15)--\u003e reworkTypeSplit\nfatPassed     --false (0.85)--\u003e shipment\nreworkTypeSplit --29%--\u003e reworkWiring     → fat\nreworkTypeSplit --42%--\u003e reworkMechanical → fat\nreworkTypeSplit --13%--\u003e reworkSoftware   → fat\nreworkTypeSplit --10%--\u003e reworkLeaks      → fat\nreworkTypeSplit --6%--\u003e  reworkDocs       → fat\nshipment → packagingOk\npackagingOk   --true (0.12)--\u003e shipment       // 12% repacked in full\npackagingOk   --false (0.88)--\u003e shipped\n```\n\n**Split** block: set *Number of copies* = 2 and choose **Exit copies separately**.\nConnect copy 1 to `framePrep` and copy 2 to `modulePrep`.\n**Combine** block: set *Number of inputs* = 2 and connect `painting` and `modulePrep`\nto the two input ports. The combine releases the order only when both arrive,\nwhich is exactly the merge in front of the final assembly.\n\n### 4.2 Conditional routing in `reworkTypeSplit`\n\nUse *Exit on condition* mode, evaluated in this order:\n\n```java\norder.reworkType == 1   // 29%  wiring\norder.reworkType == 2   // 42%  mechanical\norder.reworkType == 3   // 13%  software\norder.reworkType == 4   // 10%  pneumatic / hydraulic leaks\ntrue                    //  6%  documentation\n```\n\nand assign `reworkType` in the `Service fat` **On exit** action:\n\n```java\ndouble r = uniform();\norder.reworkType = r \u003c 0.29 ? 1 : r \u003c 0.71 ? 2 : r \u003c 0.84 ? 3 : r \u003c 0.94 ? 4 : 5;\n```\n\n(Alternatively use five `SelectOutput` blocks in cascade with probabilities\n0.29 / 0.42/0.71 / 0.13/0.29 / 0.10/0.16 / 0.06/0.06.)\n\n---\n"
+                     },
+                     {
+                         "number":  "5",
+                         "title":  "Order release",
+                         "lineFrom":  163,
+                         "lineTo":  189,
+                         "text":  "## 5. Order release\n\nThe case states **one order every five effective working hours** and\n**~408 orders per year**. In the model time unit (hours):\n\n* Option A (recommended) — Source **Arrivals defined by: Interarrival time**,\n  value `exponential(5)`, and *Arrival is limited to shift* → `workShift`.\n  If your AnyLogic version does not allow this, use Option B.\n* Option B — Source **Arrivals defined by: Rate**, `rate = 0.2`, then\n  *Rate* wrapped by a function that returns 0 outside the shift:\n\n```java\n// function isOnShift( timeInHours )\ndouble t = time() % 24;                    // hour of the day\nint d = (int)(time() / 24) % 7;            // 0 = Monday\nboolean weekday = d \u003c= 4;\nboolean morning = t \u003e= 8 \u0026\u0026 t \u003c 12;\nboolean afternoon = t \u003e= 13 \u0026\u0026 t \u003c 17;\nreturn weekday \u0026\u0026 (morning || afternoon) ? 1 : 0;\n```\n\nThen `rate = 0.2 * isOnShift(time())`.\n\nWith 255 working days × 8 h = 2 040 h and a mean interarrival of 5 h, the expected\nnumber of releases in 12 months is **408 orders**, i.e. 34 per month. ✔\n\n---\n"
+                     },
+                     {
+                         "number":  "6",
+                         "title":  "Painting booth — failures and routine maintenance",
+                         "lineFrom":  191,
+                         "lineTo":  254,
+                         "text":  "## 6. Painting booth — failures and routine maintenance\n\n### 6.1 Unplanned failures\n\n`PaintingBooth` → **Failures/repairs** tab:\n\n* *Failure is defined by*: **Time to failure**\n* Time to failure: `510` hours (3 months of working time = 255/4 × 8 ≈ 510 h)\n* *Repair is defined by*: **Repair time**, `2` hours\n* If the version allows selecting a repair resource, use `MaintenanceTechnician`.\n\nDuring the repair the booth capacity is zero and `Painter` is released — this is\nthe behaviour required by the case (\"during the intervention the booth is not\navailable for new operations\").\n\n### 6.2 Routine maintenance every `uniform_discr(1,3)` cycles\n\nBecause the trigger is **cycle-based**, not time-based, implement it explicitly.\n\n1. Create a variable `boothCycles` (int, initial value 0), a variable\n   `nextMaintenance` (int, initial value `uniform_discr(1, 3)`), and a variable\n   `cyclesInOperation` (int, initial value 0).\n2. In `painting` → **On start of processing**, record `boothStartTime = time()`.\n3. In `painting` → **On exit** (or *On end of processing*), compute how many\n   shift-periods the operation covered:\n\n```java\n// shift-periods = number of 4-hour blocks of working time touched by the operation\ndouble dur = time() - boothStartTime;\nint periods = (int) Math.ceil(workingHoursBetween(boothStartTime, time()));\nif (periods \u003c 1) periods = 1;\nboothCycles += periods;\n```\n\n   A pragmatic and accurate simplification: use\n   `periods = (int) Math.ceil(dur / 4.0)` — an operation of 6–10 h touches\n   2 to 3 four-hour periods, which is what the case means by\n   \"an operation spanning two shifts contributes two cycles\".\n4. When `boothCycles \u003e= nextMaintenance`, trigger the intervention:\n\n```java\nif (boothCycles \u003e= nextMaintenance) {\n    boothCycles = 0;\n    nextMaintenance = uniform_discr(1, 3);\n    paintingBooth.set_capacity(0);              // booth unavailable\n    maintenanceTech.seize();                     // technician has no shift\n    // repairDelay: 0.5 hours\n    hold(0.5);\n    maintenanceTech.release();\n    paintingBooth.set_capacity(1);              // booth available again\n}\n```\n\n   Implement the 0.5 h intervention with a `Delay`/`hold()` so that the\n   technician is busy for 0.5 h. If your version supports `ResourcePool.set_capacity`,\n   use it; otherwise model the booth as `Seize` + `Delay` + `Release` and\n   guard the seize with `if (paintingBooth.idle())`.\n\n\u003e **Tip:** if the cycle logic proves fragile, a defensible simplification is to\n\u003e translate it into an equivalent MTBF: mean 2 cycles × 8 h = 16 h of booth time\n\u003e between routine interventions, with 0.5 h repair. State the simplification in\n\u003e the report.\n\n---\n"
+                     },
+                     {
+                         "number":  "7",
+                         "title":  "Statistics",
+                         "lineFrom":  256,
+                         "lineTo":  294,
+                         "text":  "## 7. Statistics\n\n### 7.1 Lead time\n\nAdd `TimeMeasureStart` immediately after `orderRelease` and `TimeMeasureEnd`\nimmediately before `shipped`. In `TimeMeasureEnd`:\n\n* *Entities*: the same array used by `TimeMeasureStart`\n* The block returns a distribution of **time in model units (hours)**.\n\nExport `timeMeasureEnd.distribution.mean()` and divide by 24 to obtain **calendar days**.\n\n### 7.2 WIP\n\nCreate a variable `wip` (int, initial 0):\n\n* `orderRelease` → On exit: `wip++`\n* `shipped` → On enter: `wip--`\n\nLog `wip` with a `Statistics` element (`StatisticsContinuous` with\n`add(wip)`) sampled every 8 hours, then report the time-weighted mean.\n\n### 7.3 Throughput\n\nIn `shipped` → On enter: `shippedCount++` (int variable). At the end of the run:\n\n```java\ndouble months = time() / (24 * 30.44);\ndouble throughputPerMonth = shippedCount / months;\n```\n\n### 7.4 Utilisation\n\nEvery ResourcePool → Statistics tab → enable *utilisation* and *unit state*.\nAfter the run, read `pool.utilization()` for each of the 12 pools. The AS-IS result\nshould show `Electricians` at a value bounded by 100 % **only because the queue is\ngrowing** — compare the utilisation with the queue length, which grows monotonically.\n\n---\n"
+                     },
+                     {
+                         "number":  "8",
+                         "title":  "Experiments",
+                         "lineFrom":  296,
+                         "lineTo":  305,
+                         "text":  "## 8. Experiments\n\n| ID | Type | Settings | Purpose |\n|---|---|---|---|\n| E1 | Simulation | seed 12345, stop at t = 8 760 h | AS-IS benchmark |\n| E2 | Parameter variation | `demandRate` from 20 to 40 machines/month (interarrival from 8.5 h to 4.25 h) | saturation curve; shows the plant saturates at ≈15 machines/month |\n| E3 | Parameter variation | `pDataComplete` 0.18→0.02, `pKitComplete` 0.54→0.90, `pRework` 0.15→0.06 | value of the quality and material-flow actions |\n| E4 | Comparative | AS-IS model vs FUTURE model (see §9) | validation of the future state |\n\n---\n"
+                     },
+                     {
+                         "number":  "9",
+                         "title":  "FUTURE configuration",
+                         "lineFrom":  307,
+                         "lineTo":  357,
+                         "text":  "## 9. FUTURE configuration\n\nDuplicate the model and change:\n\n| Element | AS-IS | FUTURE |\n|---|---|---|\n| `openOrder` + `verifyOrder` | 1.0 + 3.0 h | 0.9 + 2.7 h |\n| `pDataComplete` | 0.18 | 0.02 |\n| `checkMaterial` | `triangular(6,10,14)` | `triangular(4,7,11)` |\n| `pKitComplete` | 0.54 | 0.90 |\n| `shortage` | `uniform(2,6)` | `uniform(1,4)` |\n| `framePrep` | `triangular(14,18,22)` | `triangular(10,14,18)` |\n| `MachiningOperators` | 6 | 3 |\n| `painting` | `uniform(6,10)` | `uniform(6,10)` (unchanged) |\n| `PaintingBooth` shift | 1 shift | **2 shifts** (08–17 and 14–23, or the schedule of your choice) |\n| `Painter` | 1 | 2 |\n| `modulePrep` | `triangular(24,30,36)` | `triangular(13,17,21)` |\n| `PreassemblyOperators` | 5 | 4 |\n| `finalAssembly` | `triangular(56,68,80)` | `triangular(34,42,50)` |\n| `Assemblers` | 10 | 9 |\n| `electrical` | `uniform(36,52)` | `uniform(18,26)` |\n| `Electricians` | 4 | 5 |\n| `software` | `triangular(6,8,10)` | `triangular(6,7.5,9)` |\n| `fat` | `triangular(14,18,22)` | `triangular(9,12,15)` |\n| `Testers` | 2 | 3 |\n| `pRework` | 0.15 | 0.06 |\n| rework distributions | as in §4 | 20 % shorter |\n| `shipment` | `triangular(8,12,16)` | `triangular(8,12,16)` |\n| `pRepeatPackaging` | 0.12 | 0.02 |\n| `LogisticsOperators` | 2 | 3 |\n| release logic | rate 0.2/h | rate 0.2/h **gated by CONWIP**: release only if `wip \u003c 45` |\n\n### 9.1 CONWIP gate\n\nReplace the Source with: `Source` (unlimited) → `Hold`/`Wait` block whose\n*On enter* is:\n\n```java\nif (wip \u003e= 45) { hold(); }        // park the order until a slot is free\n```\n\nand release a held order in `shipped` → On enter:\n\n```java\nif (!holdQueue.isEmpty()) holdQueue.get(0).restart();\n```\n\nThe simple version — `Source` with rate 0.2 and a `SelectOutput` that sends the\norder to a `Wait` block when `wip \u003e= 45` — is acceptable for the assignment.\n\n---\n"
+                     },
+                     {
+                         "number":  "10",
+                         "title":  "Validation checklist",
+                         "lineFrom":  359,
+                         "lineTo":  380,
+                         "text":  "## 10. Validation checklist\n\nBefore presenting, verify that the E1 run reproduces the analytical benchmark\n(sheet `04 AS-IS VSM \u0026 KPI`):\n\n| Indicator | Expected (analytical) | Simulation | Accept if |\n|---|---|---|---|\n| Lead time | 89.5 calendar days | … | within ±10 % |\n| WIP | 102 machines | … | within ±10 % |\n| Throughput | 184 machines/year | … | within ±5 % |\n| Electrical utilisation | saturated (queue growing) | … | queue visibly non-stationary |\n| Testers utilisation | ≈ 100 % (saturated) | … | queue growing |\n| Machining utilisation | ≈ 60 % | … | 55–65 % |\n| Rework rate | 15 % | … | 14–16 % |\n\nIf the lead time in the simulation is much larger than 89.5 days, this is\n**expected and correct**: the documented waiting times are the observed averages of a\ncongested system, while the simulation lets the queues grow without limit because\nthe demand exceeds the capacity of the constraint. Report both numbers and explain\nthe difference — it is one of the strongest arguments of the analysis.\n\n---\n"
+                     },
+                     {
+                         "number":  "11",
+                         "title":  "What to deliver",
+                         "lineFrom":  382,
+                         "lineTo":  387,
+                         "text":  "## 11. What to deliver\n\n* `TelaioTech_ASIS.alp`\n* `TelaioTech_FUTURE.alp`\n* One screenshot of the flowchart per model\n* One screenshot of the results panel (lead time, WIP, throughput, utilisation)\n* The E2 saturation curve (throughput vs demand), exported as a chart"
+                     }
+                 ]
+}

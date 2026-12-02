@@ -1,0 +1,90 @@
+{
+  "generatedBy": "hand-authored normalization of specifications/production_line.json; rationale, assumptions and deviations are in specifications/production_line.md",
+  "note": "Machine-readable spec graph for: python -m app generate --spec specifications/production_line.spec_graph.json --model-name ProductionLine --apply. Every block type below exists in templates/ (Service as the Seize->Delay->Release composite), so the plan is READY and nothing is guessed at build time.",
+  "settings": {
+    "timeUnit": "minutes",
+    "modelTimeHours": 480,
+    "seed": "12345",
+    "horizon": "one 8 h shift = 480 min; <FinalTime> is written verbatim in the model time unit, and the donor model JOB SHOP.alp is a Minute model, so 480 = 480 min (see D1 in production_line.md)"
+  },
+  "agentTypes": [
+    {
+      "name": "Product",
+      "parameters": [],
+      "purpose": "the entity that flows: arrives at 30 per hour, occupies one machine for 3 min"
+    }
+  ],
+  "pools": [
+    {
+      "name": "Machine",
+      "capacity": 2,
+      "shift": null,
+      "notes": "2 identical machines, no shift gating (A2 in production_line.md)"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 1,
+      "type": "Source",
+      "name": "productArrival",
+      "pools": [],
+      "delay": null,
+      "parameters": [
+        {
+          "name": "interarrivalTime",
+          "value": "exponential(30.0/60.0)",
+          "unit": "MINUTE",
+          "unitClass": "TimeUnits"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type": "Queue",
+      "name": "waitingLine",
+      "pools": [],
+      "delay": null
+    },
+    {
+      "index": 3,
+      "type": "Service",
+      "name": "production",
+      "pools": [
+        "Machine"
+      ],
+      "delay": 3
+    },
+    {
+      "index": 4,
+      "type": "Sink",
+      "name": "shipped",
+      "pools": [],
+      "delay": null
+    }
+  ],
+  "blockTypes": {
+    "Source": 1,
+    "Queue": 1,
+    "Service": 1,
+    "Sink": 1
+  },
+  "connections": [
+    { "from": "productArrival", "to": "waitingLine" },
+    { "from": "waitingLine", "to": "production" },
+    { "from": "production", "to": "shipped" }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "type": "Simulation",
+      "settings": "seed 12345, stop at t = 480 min = 8 h",
+      "purpose": "single run compared against the M/M/2 benchmark in section 4 of production_line.md"
+    },
+    {
+      "id": "E2",
+      "type": "Replications",
+      "settings": "10 replications of E1",
+      "purpose": "any reported mean is repeated >= 10 times (.clinerules 4.6)"
+    }
+  ]
+}

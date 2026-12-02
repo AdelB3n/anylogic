@@ -1,0 +1,92 @@
+{
+  "project_name": "Supermarket",
+  "simulation_type": "process_modeling",
+  "time_unit": "minutes",
+  "description": "A supermarket with three parallel checkouts and shortest-queue routing",
+  "entities": [
+    {
+      "name": "Customer",
+      "interarrival_time_minutes": {
+        "distribution": "exponential",
+        "mean": 2
+      }
+    }
+  ],
+  "resources": [
+    { "name": "cashier1", "capacity": 1 },
+    { "name": "cashier2", "capacity": 1 },
+    { "name": "cashier3", "capacity": 1 }
+  ],
+  "routing": [
+    {
+      "name": "routeLane",
+      "type": "select_output",
+      "condition": "queue1.size() < Math.min(queue2.size(), queue3.size()) || queue1.size() == Math.min(queue2.size(), queue3.size()) && (queue2.size() == queue3.size() ? uniform() < 1.0/3.0 : uniform() < 0.5)",
+      "choice_is_volatile": true,
+      "on_true": "lane1",
+      "on_false": "routeLane23"
+    },
+    {
+      "name": "routeLane23",
+      "type": "select_output",
+      "condition": "queue2.size() < queue3.size() || queue2.size() == queue3.size() && uniform() < 0.5",
+      "choice_is_volatile": true,
+      "on_true": "lane2",
+      "on_false": "lane3"
+    }
+  ],
+  "processes": [
+    {
+      "name": "lane1",
+      "type": "service",
+      "resource": "cashier1",
+      "queue_capacity": 100,
+      "processing_time_minutes": {
+        "distribution": "triangular",
+        "min": 2,
+        "mode": 4,
+        "max": 8
+      }
+    },
+    {
+      "name": "lane2",
+      "type": "service",
+      "resource": "cashier2",
+      "queue_capacity": 100,
+      "processing_time_minutes": {
+        "distribution": "triangular",
+        "min": 2,
+        "mode": 4,
+        "max": 8
+      }
+    },
+    {
+      "name": "lane3",
+      "type": "service",
+      "resource": "cashier3",
+      "queue_capacity": 100,
+      "processing_time_minutes": {
+        "distribution": "triangular",
+        "min": 2,
+        "mode": 4,
+        "max": 8
+      }
+    }
+  ],
+  "outputs": [
+    "throughput",
+    "average_waiting_time",
+    "average_queue_length",
+    "cashier_utilization",
+    "average_time_in_system"
+  ],
+  "simulation": {
+    "duration_minutes": 480,
+    "seed": 12345,
+    "manual_seed_sweep": [12346, 12347, 12348, 12349],
+    "warm_up_minutes": 0
+  },
+  "built_by": "tools/build_supermarket.py",
+  "artifact": "generated/Supermarket/Supermarket.alp",
+  "generator_note": "Record only. `python -m app generate` cannot build this specification: app/planner.py classifies SelectOutput as UNSUPPORTABLE and exits with code 2. The model was assembled by tools/build_supermarket.py from generated/productionline/ProductionLine.alp. Each routing condition must be declared volatile (`choice_is_volatile`): a SelectOutput re-reads a non-volatile condition when it hands the agent over and aborts the run if the answer moved, and these conditions read live queue lengths. generated/Supermarket/VALIDATION.md records the two defects found by running the model, and gate G1."
+}

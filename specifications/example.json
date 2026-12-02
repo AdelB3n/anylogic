@@ -1,0 +1,50 @@
+{
+  "generatedBy": "hand-written example for the Python pipeline (python -m app generate --spec specifications/example.json)",
+  "note": "A complete, buildable specification: Source -> Queue -> Service(pool Agents) -> Sink. Every block class exists in templates/, so the plan comes out READY.",
+  "settings": {
+    "timeUnit": "hours",
+    "modelTimeHours": 24,
+    "seed": "12345",
+    "horizon": "one working day, 24 h"
+  },
+  "agentTypes": [
+    {
+      "name": "Ticket",
+      "parameters": [
+        { "name": "priority", "type": "int", "purpose": "1 = urgent, 3 = routine" }
+      ]
+    }
+  ],
+  "pools": [
+    { "name": "Agents", "capacity": 1, "shift": null, "notes": "one support agent, no shift pattern" }
+  ],
+  "blocks": [
+    {
+      "index": 1,
+      "type": "Source",
+      "name": "arrivals",
+      "pools": [],
+      "delay": null,
+      "parameters": [
+        {
+          "name": "interarrivalTime",
+          "value": "exponential(1.0/10.0)",
+          "unit": "MINUTE",
+          "unitClass": "TimeUnits"
+        }
+      ]
+    },
+    { "index": 2, "type": "Queue", "name": "queueDesk", "pools": [], "delay": null },
+    { "index": 3, "type": "Service", "name": "service", "pools": ["Agents"], "delay": 0.1 },
+    { "index": 4, "type": "Sink", "name": "done", "pools": [], "delay": null }
+  ],
+  "blockTypes": { "Source": 1, "Queue": 1, "Service": 1, "Sink": 1 },
+  "connections": [
+    { "from": "arrivals", "to": "queueDesk" },
+    { "from": "queueDesk", "to": "service" },
+    { "from": "service", "to": "done" }
+  ],
+  "experiments": [
+    { "id": "E1", "type": "Simulation", "settings": "seed 12345, stop at t = 24 h", "purpose": "smoke test of the generated flow" }
+  ]
+}

@@ -1,0 +1,692 @@
+﻿{
+    "generatedAt":  "2026-12-02T15:20:11",
+    "generatedBy":  "Build-Catalog.ps1",
+    "templateCount":  6,
+    "blockClasses":  [
+                         {
+                             "class":  "PedGoTo",
+                             "package":  "com.anylogic.libraries.pedestrian",
+                             "family":  "pedestrian-library",
+                             "instances":  2,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  2,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "locationType",
+                                                         "locationLine",
+                                                         "locationNode"
+                                                     ]
+                         },
+                         {
+                             "class":  "PedSelectOutput",
+                             "package":  "com.anylogic.libraries.pedestrian",
+                             "family":  "pedestrian-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  1,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "probability2",
+                                                         "probability3",
+                                                         "probability4",
+                                                         "probability5"
+                                                     ]
+                         },
+                         {
+                             "class":  "PedService",
+                             "package":  "com.anylogic.libraries.pedestrian",
+                             "family":  "pedestrian-library",
+                             "instances":  2,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  2,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "services",
+                                                         "delayTime"
+                                                     ]
+                         },
+                         {
+                             "class":  "PedSink",
+                             "package":  "com.anylogic.libraries.pedestrian",
+                             "family":  "pedestrian-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  1,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+
+                                                     ]
+                         },
+                         {
+                             "class":  "PedSource",
+                             "package":  "com.anylogic.libraries.pedestrian",
+                             "family":  "pedestrian-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  1,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "locationLine",
+                                                         "rate",
+                                                         "limitArrivals",
+                                                         "maxArrivals",
+                                                         "newPed",
+                                                         "onExit"
+                                                     ]
+                         },
+                         {
+                             "class":  "PedWait",
+                             "package":  "com.anylogic.libraries.pedestrian",
+                             "family":  "pedestrian-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  1,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "locationNode",
+                                                         "delayTimeout"
+                                                     ]
+                         },
+                         {
+                             "class":  "Conveyor",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  1,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "length",
+                                                         "speed",
+                                                         "entityLocation"
+                                                     ]
+                         },
+                         {
+                             "class":  "Delay",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  3,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  3,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "delayTime",
+                                                         "maximumCapacity"
+                                                     ]
+                         },
+                         {
+                             "class":  "MoveTo",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  2,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  2,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "destinationNode",
+                                                         "setSpeed",
+                                                         "speed"
+                                                     ]
+                         },
+                         {
+                             "class":  "Queue",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  1,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "entityLocation"
+                                                     ]
+                         },
+                         {
+                             "class":  "RackPick",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  1,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "rackSystem",
+                                                         "destinationType",
+                                                         "destinationNode",
+                                                         "destinationResource",
+                                                         "useResources",
+                                                         "resourceSets",
+                                                         "moveWithSpeedOfResourceUnit",
+                                                         "movingResource",
+                                                         "wrapUpTaskPolicyType"
+                                                     ]
+                         },
+                         {
+                             "class":  "RackStore",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  1,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "rackSystem",
+                                                         "entityLocationQueue",
+                                                         "useResources",
+                                                         "resourceSets",
+                                                         "moveWithSpeedOfResourceUnit",
+                                                         "movingResource",
+                                                         "wrapUpTaskPolicyType",
+                                                         "onExit"
+                                                     ]
+                         },
+                         {
+                             "class":  "Release",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  1,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+
+                                                     ]
+                         },
+                         {
+                             "class":  "ResourcePool",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  3,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  3,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "capacity",
+                                                         "newUnit",
+                                                         "speed",
+                                                         "homeNodes"
+                                                     ]
+                         },
+                         {
+                             "class":  "Seize",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  1,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "resourceSets"
+                                                     ]
+                         },
+                         {
+                             "class":  "Sink",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  3,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  2,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  1,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+
+                                                     ]
+                         },
+                         {
+                             "class":  "Source",
+                             "package":  "com.anylogic.libraries.processmodeling",
+                             "family":  "process-library",
+                             "instances":  3,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  2,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  1,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+                                                         "arrivalType",
+                                                         "interarrivalTime",
+                                                         "locationType",
+                                                         "locationNode",
+                                                         "newEntity"
+                                                     ]
+                         },
+                         {
+                             "class":  "Consumer",
+                             "package":  "market",
+                             "family":  "model-local",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  1,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  0
+                                           },
+                             "cloneableParameters":  [
+
+                                                     ]
+                         },
+                         {
+                             "class":  "Cosumer",
+                             "package":  "wom",
+                             "family":  "model-local",
+                             "instances":  1,
+                             "templates":  {
+                                               "agent based.alp":  0,
+                                               "Airoport.alp":  0,
+                                               "JOB SHOP.alp":  0,
+                                               "market.alp":  0,
+                                               "smallfactory.alp":  0,
+                                               "WOM.alp":  1
+                                           },
+                             "cloneableParameters":  [
+
+                                                     ]
+                         }
+                     ],
+    "absentClasses":  [
+                          {
+                              "class":  "Service",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "SelectOutput",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "SelectOutput5",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Split",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Combine",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Batch",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Match",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Assembler",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Schedule",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Failure",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Hold",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Wait",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "TimeMeasureStart",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "TimeMeasureEnd",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "StatisticsContinuous",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "StatisticsDiscrete",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "ResourceUnit",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "ResourceAttractor",
+                              "present":  false,
+                              "instances":  0
+                          },
+                          {
+                              "class":  "Event",
+                              "present":  false,
+                              "instances":  0
+                          }
+                      ],
+    "portVocabulary":  {
+                           "Conveyor":  {
+                                            "class":  "Conveyor",
+                                            "declaredSource":  [
+                                                                   "in"
+                                                               ],
+                                            "declaredTarget":  [
+                                                                   "out"
+                                                               ],
+                                            "allPorts":  [
+                                                             "in",
+                                                             "out"
+                                                         ]
+                                        },
+                           "Delay":  {
+                                         "class":  "Delay",
+                                         "declaredSource":  [
+                                                                "in"
+                                                            ],
+                                         "declaredTarget":  [
+                                                                "out"
+                                                            ],
+                                         "allPorts":  [
+                                                          "in",
+                                                          "out"
+                                                      ]
+                                     },
+                           "MoveTo":  {
+                                          "class":  "MoveTo",
+                                          "declaredSource":  [
+                                                                 "in"
+                                                             ],
+                                          "declaredTarget":  [
+                                                                 "out",
+                                                                 "in"
+                                                             ],
+                                          "allPorts":  [
+                                                           "in",
+                                                           "out"
+                                                       ]
+                                      },
+                           "PedGoTo":  {
+                                           "class":  "PedGoTo",
+                                           "declaredSource":  [
+                                                                  "in"
+                                                              ],
+                                           "declaredTarget":  [
+                                                                  "out"
+                                                              ],
+                                           "allPorts":  [
+                                                            "in",
+                                                            "out"
+                                                        ]
+                                       },
+                           "PedSelectOutput":  {
+                                                   "class":  "PedSelectOutput",
+                                                   "declaredSource":  [
+                                                                          "in",
+                                                                          "out1"
+                                                                      ],
+                                                   "declaredTarget":  [
+                                                                          "out2"
+                                                                      ],
+                                                   "allPorts":  [
+                                                                    "in",
+                                                                    "out1",
+                                                                    "out2"
+                                                                ]
+                                               },
+                           "PedService":  {
+                                              "class":  "PedService",
+                                              "declaredSource":  [
+                                                                     "in"
+                                                                 ],
+                                              "declaredTarget":  [
+                                                                     "out",
+                                                                     "in"
+                                                                 ],
+                                              "allPorts":  [
+                                                               "in",
+                                                               "out"
+                                                           ]
+                                          },
+                           "PedSink":  {
+                                           "class":  "PedSink",
+                                           "declaredSource":  [
+                                                                  "in"
+                                                              ],
+                                           "declaredTarget":  [
+
+                                                              ],
+                                           "allPorts":  [
+                                                            "in"
+                                                        ]
+                                       },
+                           "PedSource":  {
+                                             "class":  "PedSource",
+                                             "declaredSource":  [
+
+                                                                ],
+                                             "declaredTarget":  [
+                                                                    "out"
+                                                                ],
+                                             "allPorts":  [
+                                                              "out"
+                                                          ]
+                                         },
+                           "PedWait":  {
+                                           "class":  "PedWait",
+                                           "declaredSource":  [
+                                                                  "in"
+                                                              ],
+                                           "declaredTarget":  [
+                                                                  "out"
+                                                              ],
+                                           "allPorts":  [
+                                                            "in",
+                                                            "out"
+                                                        ]
+                                       },
+                           "Queue":  {
+                                         "class":  "Queue",
+                                         "declaredSource":  [
+                                                                "in"
+                                                            ],
+                                         "declaredTarget":  [
+                                                                "out"
+                                                            ],
+                                         "allPorts":  [
+                                                          "in",
+                                                          "out"
+                                                      ]
+                                     },
+                           "RackPick":  {
+                                            "class":  "RackPick",
+                                            "declaredSource":  [
+                                                                   "in"
+                                                               ],
+                                            "declaredTarget":  [
+                                                                   "out"
+                                                               ],
+                                            "allPorts":  [
+                                                             "in",
+                                                             "out"
+                                                         ]
+                                        },
+                           "RackStore":  {
+                                             "class":  "RackStore",
+                                             "declaredSource":  [
+                                                                    "in"
+                                                                ],
+                                             "declaredTarget":  [
+                                                                    "out"
+                                                                ],
+                                             "allPorts":  [
+                                                              "in",
+                                                              "out"
+                                                          ]
+                                         },
+                           "Release":  {
+                                           "class":  "Release",
+                                           "declaredSource":  [
+                                                                  "in"
+                                                              ],
+                                           "declaredTarget":  [
+                                                                  "out"
+                                                              ],
+                                           "allPorts":  [
+                                                            "in",
+                                                            "out"
+                                                        ]
+                                       },
+                           "Seize":  {
+                                         "class":  "Seize",
+                                         "declaredSource":  [
+                                                                "in"
+                                                            ],
+                                         "declaredTarget":  [
+                                                                "out"
+                                                            ],
+                                         "allPorts":  [
+                                                          "in",
+                                                          "out"
+                                                      ]
+                                     },
+                           "Sink":  {
+                                        "class":  "Sink",
+                                        "declaredSource":  [
+                                                               "in"
+                                                           ],
+                                        "declaredTarget":  [
+
+                                                           ],
+                                        "allPorts":  [
+                                                         "in"
+                                                     ]
+                                    },
+                           "Source":  {
+                                          "class":  "Source",
+                                          "declaredSource":  [
+                                                                 "out"
+                                                             ],
+                                          "declaredTarget":  [
+                                                                 "out"
+                                                             ],
+                                          "allPorts":  [
+                                                           "out"
+                                                       ]
+                                      }
+                       },
+    "referenceSurface":  {
+                             "TargetEmbeddedObjectReference":  22,
+                             "TableReference":  45,
+                             "TargetConnectableItemReference":  22,
+                             "SourceConnectableItemReference":  22,
+                             "ImageResourceReference":  3,
+                             "ResourceReference":  24,
+                             "StatechartReference":  2,
+                             "GenericParameterSubstituteReference":  43,
+                             "SourceEmbeddedObjectReference":  22,
+                             "RequiredLibraryReference":  11,
+                             "ReferencedFromUserCode":  16
+                         },
+    "unresolvedRefs":  [
+
+                       ]
+}

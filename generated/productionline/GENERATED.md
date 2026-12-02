@@ -1,0 +1,28 @@
+# GENERATED - ProductionLine
+
+| Field | Value |
+|---|---|
+| model | `ProductionLine` |
+| generated | 2026-12-02 16:50:00 |
+| tool | `python -m app generate` |
+| spec graph | `C:\Users\ShkoupPc\Documents\management engineering BG\OM\AnyLogicAI\specifications\production_line.spec_graph.json` |
+| spec sha256 | `920533D9F71373EA217425BBDE73A7F93E0DE9404BEAE43013F5CA6162A24FA3` |
+| template | `JOB SHOP\JOB SHOP.alp` |
+| template sha256 | `E1C11D4A6ADD2CEEE0B5CED1A460FB40D0D4B1BEAAC5447B6EFEEAB4DF77860F` |
+| template AnyLogic version | 8.8.3.202304281216 |
+| operations applied | 17 |
+| model sha256 | `B131F5FA8D2834054B5E4D51F8F20940F31C3C4A37C8C1EB1E2442203402C50D` |
+
+## Files
+
+| File | Bytes | sha256 |
+|---|---|---|
+| `GENERATED.md` | 1341 | `FA44CCC3C75A2550019887E5CFCE089FA2DFDF081FA5617A56BFADDB3F7FEDED` |
+| `PLAN.md` | 3499 | `EE2010CE659E01E1953DA4B98E0A920ADD1B9576ACEAD40F2D6C79E58D452E88` |
+| `ProductionLine.alp` | 117638 | `B131F5FA8D2834054B5E4D51F8F20940F31C3C4A37C8C1EB1E2442203402C50D` |
+| `README.md` | 2089 | `93B2AF3A167B1030C396A7B367108B5EC26555D8B27F417492220836CD1A2CC4` |
+| `VALIDATION.md` | 4066 | `FE36E2B2F3323BC48B32ED13F5E30B64BE27CBBD7DE1E1A354354933B77E100D` |
+
+## Deviations
+
+* `Service`: no Service block in the library; built from Seize -> Delay -> Release -> ResourcePool

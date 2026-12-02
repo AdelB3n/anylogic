@@ -1,0 +1,573 @@
+﻿{
+    "generatedAt":  "2026-12-02T15:20:11",
+    "generatedBy":  "Build-Catalog.ps1",
+    "inventory":  "C:\\Users\\ShkoupPc\\Documents\\management engineering BG\\OM\\AnyLogicAI\\catalog\\_raw_alp_inventory.json",
+    "templateCount":  6,
+    "templates":  [
+                      {
+                          "id":  "agent_based/agent_based/agent_based",
+                          "name":  "agent based.alp",
+                          "file":  "agent_based\\agent based\\agent based.alp",
+                          "folder":  "agent_based\\agent based",
+                          "sha256":  "FC56FF56B605270E6D889315B5BBEBC68A37B1B31D8C1320E2D375FC8FBFF801",
+                          "sizeKB":  12.9,
+                          "lastWrite":  "2026-12-02",
+                          "anylogicVersion":  "8.9.10.202609231424",
+                          "alpVersion":  "8.9.10",
+                          "modelName":  "agent based",
+                          "javaPackage":  "agent_based",
+                          "timeUnit":  "Second",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors"
+                                        ],
+                          "families":  [
+
+                                       ],
+                          "classCount":  1,
+                          "mainClass":  "Main",
+                          "blockCount":  0,
+                          "connectorCount":  0,
+                          "blockClasses":  {
+
+                                           },
+                          "portUsage":  {
+
+                                        },
+                          "classes":  [
+                                          {
+                                              "name":  "Main",
+                                              "id":  "1796166539810",
+                                              "isMain":  true,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  0,
+                                              "statechartElements":  0
+                                          }
+                                      ],
+                          "experiments":  [
+                                              {
+                                                  "kind":  "SimulationExperiment",
+                                                  "name":  "Simulation",
+                                                  "id":  "1796166539816",
+                                                  "activeObjectId":  "1796166539810",
+                                                  "seed":  "1",
+                                                  "rngType":  "fixedSeed",
+                                                  "stopOption":  "Never",
+                                                  "finalTime":  "100.0",
+                                                  "modelTimeUnit":  "Second",
+                                                  "modelTimeProperties":  {
+                                                                              "StopOption":  "Never",
+                                                                              "InitialDate":  "1796083200000",
+                                                                              "InitialTime":  "0.0",
+                                                                              "FinalDate":  "1798761600000",
+                                                                              "FinalTime":  "100.0"
+                                                                          }
+                                              }
+                                          ],
+                          "sidecarAssets":  [
+
+                                            ],
+                          "capabilities":  {
+                                               "hasProcessFlow":  false,
+                                               "hasDeclarations":  false,
+                                               "hasFunctions":  false,
+                                               "hasAgentPopulation":  false,
+                                               "hasStatechart":  false,
+                                               "hasAgentLinks":  false,
+                                               "hasPedestrian":  false,
+                                               "hasMaterialHandling":  false,
+                                               "hasCustomAgentClasses":  false
+                                           }
+                      },
+                      {
+                          "id":  "airoport/airoport",
+                          "name":  "Airoport.alp",
+                          "file":  "Airoport\\Airoport.alp",
+                          "folder":  "Airoport",
+                          "sha256":  "42D2FF0EBADAA399AC2372B2F9B5C6661A0B4A0DB1A5678D214FBCF3C94BCBF6",
+                          "sizeKB":  104.9,
+                          "lastWrite":  "2023-05-26",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "modelName":  "Airoport",
+                          "javaPackage":  "airoport",
+                          "timeUnit":  "Minute",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors",
+                                            "com.anylogic.libraries.pedestrian"
+                                        ],
+                          "families":  [
+                                           "pedestrian-library"
+                                       ],
+                          "classCount":  2,
+                          "mainClass":  "Main",
+                          "blockCount":  8,
+                          "connectorCount":  8,
+                          "blockClasses":  {
+                                               "PedSource":  1,
+                                               "PedGoTo":  2,
+                                               "PedSink":  1,
+                                               "PedWait":  1,
+                                               "PedService":  2,
+                                               "PedSelectOutput":  1
+                                           },
+                          "portUsage":  {
+                                            "in":  8,
+                                            "out":  6,
+                                            "out2":  1,
+                                            "out1":  1
+                                        },
+                          "classes":  [
+                                          {
+                                              "name":  "Main",
+                                              "id":  "1684944115201",
+                                              "isMain":  true,
+                                              "declarations":  0,
+                                              "functions":  1,
+                                              "blocks":  8,
+                                              "connectors":  8,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          },
+                                          {
+                                              "name":  "Pedastrian",
+                                              "id":  "1684956903114",
+                                              "isMain":  false,
+                                              "declarations":  1,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          }
+                                      ],
+                          "experiments":  [
+                                              {
+                                                  "kind":  "SimulationExperiment",
+                                                  "name":  "Simulation",
+                                                  "id":  "1684944115210",
+                                                  "activeObjectId":  "1684944115201",
+                                                  "seed":  "1",
+                                                  "rngType":  "fixedSeed",
+                                                  "stopOption":  "Never",
+                                                  "finalTime":  "100.0",
+                                                  "modelTimeUnit":  "Minute",
+                                                  "modelTimeProperties":  {
+                                                                              "StopOption":  "Never",
+                                                                              "InitialDate":  "1684886400000",
+                                                                              "InitialTime":  "0.0",
+                                                                              "FinalDate":  "1687564800000",
+                                                                              "FinalTime":  "100.0"
+                                                                          }
+                                              }
+                                          ],
+                          "sidecarAssets":  [
+                                                "terminal.png"
+                                            ],
+                          "capabilities":  {
+                                               "hasProcessFlow":  true,
+                                               "hasDeclarations":  true,
+                                               "hasFunctions":  true,
+                                               "hasAgentPopulation":  false,
+                                               "hasStatechart":  false,
+                                               "hasAgentLinks":  true,
+                                               "hasPedestrian":  true,
+                                               "hasMaterialHandling":  false,
+                                               "hasCustomAgentClasses":  true
+                                           }
+                      },
+                      {
+                          "id":  "job_shop/job_shop",
+                          "name":  "JOB SHOP.alp",
+                          "file":  "JOB SHOP\\JOB SHOP.alp",
+                          "folder":  "JOB SHOP",
+                          "sha256":  "E1C11D4A6ADD2CEEE0B5CED1A460FB40D0D4B1BEAAC5447B6EFEEAB4DF77860F",
+                          "sizeKB":  185.8,
+                          "lastWrite":  "2023-05-24",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "modelName":  "JOB SHOP",
+                          "javaPackage":  "job_shop",
+                          "timeUnit":  "Minute",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors",
+                                            "com.anylogic.libraries.modules.rack_system_module",
+                                            "com.anylogic.libraries.material_handling",
+                                            "com.anylogic.libraries.processmodeling"
+                                        ],
+                          "families":  [
+                                           "process-library"
+                                       ],
+                          "classCount":  5,
+                          "mainClass":  "Main",
+                          "blockCount":  16,
+                          "connectorCount":  11,
+                          "blockClasses":  {
+                                               "Source":  2,
+                                               "RackStore":  1,
+                                               "Sink":  2,
+                                               "Delay":  3,
+                                               "RackPick":  1,
+                                               "ResourcePool":  3,
+                                               "MoveTo":  2,
+                                               "Seize":  1,
+                                               "Release":  1
+                                           },
+                          "portUsage":  {
+                                            "in":  11,
+                                            "out":  11
+                                        },
+                          "classes":  [
+                                          {
+                                              "name":  "Main",
+                                              "id":  "1684856084758",
+                                              "isMain":  true,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  16,
+                                              "connectors":  11,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          },
+                                          {
+                                              "name":  "Forklift",
+                                              "id":  "1684858435616",
+                                              "isMain":  false,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          },
+                                          {
+                                              "name":  "Palete",
+                                              "id":  "1684860265579",
+                                              "isMain":  false,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          },
+                                          {
+                                              "name":  "Truck",
+                                              "id":  "1684864418071",
+                                              "isMain":  false,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          },
+                                          {
+                                              "name":  "CNC",
+                                              "id":  "1684937960938",
+                                              "isMain":  false,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          }
+                                      ],
+                          "experiments":  [
+                                              {
+                                                  "kind":  "SimulationExperiment",
+                                                  "name":  "Simulation",
+                                                  "id":  "1684856084771",
+                                                  "activeObjectId":  "1684856084758",
+                                                  "seed":  "1",
+                                                  "rngType":  "fixedSeed",
+                                                  "stopOption":  "Never",
+                                                  "finalTime":  "100.0",
+                                                  "modelTimeUnit":  "Minute",
+                                                  "modelTimeProperties":  {
+                                                                              "StopOption":  "Never",
+                                                                              "InitialDate":  "1684800000000",
+                                                                              "InitialTime":  "0.0",
+                                                                              "FinalDate":  "1687478400000",
+                                                                              "FinalTime":  "100.0"
+                                                                          }
+                                              }
+                                          ],
+                          "sidecarAssets":  [
+                                                "layout.png"
+                                            ],
+                          "capabilities":  {
+                                               "hasProcessFlow":  true,
+                                               "hasDeclarations":  false,
+                                               "hasFunctions":  false,
+                                               "hasAgentPopulation":  false,
+                                               "hasStatechart":  false,
+                                               "hasAgentLinks":  true,
+                                               "hasPedestrian":  false,
+                                               "hasMaterialHandling":  false,
+                                               "hasCustomAgentClasses":  true
+                                           }
+                      },
+                      {
+                          "id":  "market/market",
+                          "name":  "market.alp",
+                          "file":  "market\\market.alp",
+                          "folder":  "market",
+                          "sha256":  "19409726301FE38F5DB67165E262EE13B62E22E36A9C182E9BFF36973D75BC4C",
+                          "sizeKB":  34.4,
+                          "lastWrite":  "2023-05-30",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "modelName":  "market",
+                          "javaPackage":  "market",
+                          "timeUnit":  "Second",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors"
+                                        ],
+                          "families":  [
+                                           "model-local"
+                                       ],
+                          "classCount":  2,
+                          "mainClass":  "Main",
+                          "blockCount":  1,
+                          "connectorCount":  0,
+                          "blockClasses":  {
+                                               "Consumer":  1
+                                           },
+                          "portUsage":  {
+
+                                        },
+                          "classes":  [
+                                          {
+                                              "name":  "Main",
+                                              "id":  "1684798995143",
+                                              "isMain":  true,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  1,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          },
+                                          {
+                                              "name":  "Consumer",
+                                              "id":  "1684799059006",
+                                              "isMain":  false,
+                                              "declarations":  3,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  6
+                                          }
+                                      ],
+                          "experiments":  [
+                                              {
+                                                  "kind":  "SimulationExperiment",
+                                                  "name":  "Simulation",
+                                                  "id":  "1684798995152",
+                                                  "activeObjectId":  "1684798995143",
+                                                  "seed":  "1",
+                                                  "rngType":  "fixedSeed",
+                                                  "stopOption":  "Never",
+                                                  "finalTime":  "100.0",
+                                                  "modelTimeUnit":  "Second",
+                                                  "modelTimeProperties":  {
+                                                                              "StopOption":  "Never",
+                                                                              "InitialDate":  "1684713600000",
+                                                                              "InitialTime":  "0.0",
+                                                                              "FinalDate":  "1687392000000",
+                                                                              "FinalTime":  "100.0"
+                                                                          }
+                                              }
+                                          ],
+                          "sidecarAssets":  [
+
+                                            ],
+                          "capabilities":  {
+                                               "hasProcessFlow":  false,
+                                               "hasDeclarations":  true,
+                                               "hasFunctions":  false,
+                                               "hasAgentPopulation":  true,
+                                               "hasStatechart":  true,
+                                               "hasAgentLinks":  true,
+                                               "hasPedestrian":  false,
+                                               "hasMaterialHandling":  false,
+                                               "hasCustomAgentClasses":  true
+                                           }
+                      },
+                      {
+                          "id":  "smallfactory/smallfactory",
+                          "name":  "smallfactory.alp",
+                          "file":  "smallfactory\\smallfactory.alp",
+                          "folder":  "smallfactory",
+                          "sha256":  "22C33D32B247F7D68592839998766580F9CAD547804D5E077E399CE9FDB060C3",
+                          "sizeKB":  51.5,
+                          "lastWrite":  "2024-10-05",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "modelName":  "smallfactory",
+                          "javaPackage":  "smallfactory",
+                          "timeUnit":  "Second",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors",
+                                            "com.anylogic.libraries.processmodeling"
+                                        ],
+                          "families":  [
+                                           "process-library"
+                                       ],
+                          "classCount":  1,
+                          "mainClass":  "Main",
+                          "blockCount":  4,
+                          "connectorCount":  3,
+                          "blockClasses":  {
+                                               "Source":  1,
+                                               "Queue":  1,
+                                               "Conveyor":  1,
+                                               "Sink":  1
+                                           },
+                          "portUsage":  {
+                                            "in":  3,
+                                            "out":  3
+                                        },
+                          "classes":  [
+                                          {
+                                              "name":  "Main",
+                                              "id":  "1728052131405",
+                                              "isMain":  true,
+                                              "declarations":  0,
+                                              "functions":  0,
+                                              "blocks":  4,
+                                              "connectors":  3,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          }
+                                      ],
+                          "experiments":  [
+                                              {
+                                                  "kind":  "SimulationExperiment",
+                                                  "name":  "Simulation",
+                                                  "id":  "1728052131414",
+                                                  "activeObjectId":  "1728052131405",
+                                                  "seed":  "11042023",
+                                                  "rngType":  "fixedSeed",
+                                                  "stopOption":  "Stop at specified date",
+                                                  "finalTime":  "28800.0",
+                                                  "modelTimeUnit":  "Second",
+                                                  "modelTimeProperties":  {
+                                                                              "StopOption":  "Stop at specified date",
+                                                                              "InitialDate":  "1728028800000",
+                                                                              "InitialTime":  "0.0",
+                                                                              "FinalDate":  "1728057600000",
+                                                                              "FinalTime":  "28800.0"
+                                                                          }
+                                              }
+                                          ],
+                          "sidecarAssets":  [
+                                                "smallFactoryLayout.png"
+                                            ],
+                          "capabilities":  {
+                                               "hasProcessFlow":  true,
+                                               "hasDeclarations":  false,
+                                               "hasFunctions":  false,
+                                               "hasAgentPopulation":  false,
+                                               "hasStatechart":  false,
+                                               "hasAgentLinks":  true,
+                                               "hasPedestrian":  false,
+                                               "hasMaterialHandling":  false,
+                                               "hasCustomAgentClasses":  false
+                                           }
+                      },
+                      {
+                          "id":  "wom/wom",
+                          "name":  "WOM.alp",
+                          "file":  "WOM\\WOM.alp",
+                          "folder":  "WOM",
+                          "sha256":  "17451A21AFD18F0148A7F003F6A3534AD2D9CCDA3212476E4E762B7AF57200CA",
+                          "sizeKB":  53.8,
+                          "lastWrite":  "2023-05-30",
+                          "anylogicVersion":  "8.8.3.202304281216",
+                          "alpVersion":  "8.7.7",
+                          "modelName":  "WOM",
+                          "javaPackage":  "wom",
+                          "timeUnit":  "Minute",
+                          "libraries":  [
+                                            "com.anylogic.libraries.modules.markup_descriptors"
+                                        ],
+                          "families":  [
+                                           "model-local"
+                                       ],
+                          "classCount":  2,
+                          "mainClass":  "Main",
+                          "blockCount":  1,
+                          "connectorCount":  0,
+                          "blockClasses":  {
+                                               "Cosumer":  1
+                                           },
+                          "portUsage":  {
+
+                                        },
+                          "classes":  [
+                                          {
+                                              "name":  "Main",
+                                              "id":  "1685399474057",
+                                              "isMain":  true,
+                                              "declarations":  2,
+                                              "functions":  0,
+                                              "blocks":  1,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  0
+                                          },
+                                          {
+                                              "name":  "Cosumer",
+                                              "id":  "1685400780859",
+                                              "isMain":  false,
+                                              "declarations":  4,
+                                              "functions":  0,
+                                              "blocks":  0,
+                                              "connectors":  0,
+                                              "agentLinks":  1,
+                                              "statechartElements":  10
+                                          }
+                                      ],
+                          "experiments":  [
+                                              {
+                                                  "kind":  "SimulationExperiment",
+                                                  "name":  "Simulation",
+                                                  "id":  "1685399474083",
+                                                  "activeObjectId":  "1685399474057",
+                                                  "seed":  "1",
+                                                  "rngType":  "fixedSeed",
+                                                  "stopOption":  "Never",
+                                                  "finalTime":  "100.0",
+                                                  "modelTimeUnit":  "Minute",
+                                                  "modelTimeProperties":  {
+                                                                              "StopOption":  "Never",
+                                                                              "InitialDate":  "1685318400000",
+                                                                              "InitialTime":  "0.0",
+                                                                              "FinalDate":  "1687996800000",
+                                                                              "FinalTime":  "100.0"
+                                                                          }
+                                              }
+                                          ],
+                          "sidecarAssets":  [
+
+                                            ],
+                          "capabilities":  {
+                                               "hasProcessFlow":  false,
+                                               "hasDeclarations":  true,
+                                               "hasFunctions":  false,
+                                               "hasAgentPopulation":  true,
+                                               "hasStatechart":  true,
+                                               "hasAgentLinks":  true,
+                                               "hasPedestrian":  false,
+                                               "hasMaterialHandling":  false,
+                                               "hasCustomAgentClasses":  true
+                                           }
+                      }
+                  ]
+}
