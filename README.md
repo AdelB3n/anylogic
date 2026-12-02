@@ -209,6 +209,15 @@ naming scheme, the technical rules and the validation gates.
 - [x] `tests/` - 55 `unittest` tests: the six templates round-trip byte-identical, the blocked
   `TelaioTech_ASIS` plan matches the PowerShell plan line for line, the example spec builds
   and passes every gate
+- [x] `specifications/supermarket.md` - the Markdown spec `.clinerules` section 3 asks for,
+  mirroring `production_line.md` sections 1-8 with a JSON line number per figure; its D3 records
+  that the pipeline cannot build it, and why
+- [x] `generated/Supermarket/` - three checkouts with shortest-queue routing, assembled by
+  `tools/build_supermarket.py`; opens, builds and runs in AnyLogic 8.9 (two runs made, each
+  stopped by a defect that is now fixed and gated, and all 21 static gates pass)
+- [ ] Gate G1 - one run of `generated/Supermarket/probe/SelectOutputProbe.alp` in AnyLogic 8.9
+- [ ] Gate G2 - the five recorded seeds plus five more; `.clinerules` section 6 needs `>= 10`
+  before any mean in `specifications/supermarket.md` section 4 is a result
 - [ ] `templates/` - a reference project with `SelectOutput`, `Split`, `Combine`, `Schedule`,
   `Failure` and `TimeMeasure*`; without it `TelaioTech_ASIS` stays blocked (see
   `generated/telaiotech_asis/PLAN.md`)
@@ -217,8 +226,4 @@ naming scheme, the technical rules and the validation gates.
   `README.md` + `VALIDATION.md` + `GENERATED.md`)
 - [ ] Action code (`onEnter`, `onExit`, ...): neither implementation writes it, because no
   template configures a hook, so there is no observed markup to clone
-- [ ] E1-E4 results, screenshots, E2 saturation curve export
-- [ ] `specifications/telaio_tech_asis.md` and `telaio_tech_future.md` as Markdown specs
-- [ ] `generated/telaio_tech_asis/` and `generated/telaio_tech_future/` (project +
-  `README.md` + `VALIDATION.md` + `GENERATED.md`)
 - [ ] E1-E4 results, screenshots, E2 saturation curve export
