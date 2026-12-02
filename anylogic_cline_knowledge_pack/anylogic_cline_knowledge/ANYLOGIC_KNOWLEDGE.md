@@ -56,8 +56,10 @@ The toolchain that exists (do not build a second pipeline):
 
 Supporting files:
 - `specifications/<model_name>.json`, plus `specifications/<model_name>.md` where a Markdown spec
-  exists. `.clinerules` section 3 makes the Markdown spec the documented source of truth; the
-  Supermarket currently has JSON only (`specifications/supermarket.json`), which is a recorded gap
+  exists. `.clinerules` section 3 makes the Markdown spec the documented source of truth;
+  Supermarket has both since 2026-12-03 (`specifications/supermarket.md` reads the JSON with a line
+  number per figure), so the gap recorded here and in `PROJECT_LOG.md` is closed. The JSON itself
+  still has no reader - `tools/build_supermarket.py` hardcodes the same values (specification D4)
 - `specifications/example.json`, `specifications/spec_graph.json`
 - `catalog/*.json` and `catalog/STRUCTURE.md` - generated, never hand-edited
 - `README.md` at the repository root

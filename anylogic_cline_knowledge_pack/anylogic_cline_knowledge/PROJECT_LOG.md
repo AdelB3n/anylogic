@@ -162,3 +162,41 @@ touched, and no model claim changed status: gate G1 and gate G2 remain open.
   section 3 makes the Markdown spec authoritative. Recorded, not addressed here.
 - Section 10 rows 1 (time unit), 2 (replications), 3 (gate table) and 6 (`SelectOutput` status before
   G1) remain open by design.
+
+---
+
+## 2026-12-03 - Publication pass: repository hygiene and the missing Supermarket spec
+
+- Added a root `.gitignore` (`*.bak`, `*.log`, `hs_err_pid*.log`, `replay_pid*.log`, `cache/`,
+  `~$*`, `__pycache__/`, `*.pyc`, `.idea/`, `.vscode/`, `Thumbs.db`) and untracked three `.alp.bak`
+  editor backups (`templates/market/`, `generated/exampledesk/`, `generated/productionline/`).
+  `.bak` is a pipeline by-product, not content: `app/alpdoc.py:466` writes one on every save,
+  `app/cli.py` has `--no-backup`, `app/docs.py:170` skips them and
+  `scripts/Get-AlpInventory.ps1:91` excludes them, so nothing reads one as input and a fresh
+  clone loses nothing. No tracked document referenced them either (checked, zero hits).
+- `generated/Supermarket/hs_err_pid15772.log` was **kept**, against the first plan: it is cited as
+  evidence for the host out-of-memory launch in `generated/Supermarket/VALIDATION.md` (last
+  "Manual steps" bullet), so untracking it would have created a dangling reference - the exact
+  defect this pass removes elsewhere. `.gitignore` carries an explicit `!` exception for it.
+- Wrote `specifications/supermarket.md`, closing the gap recorded in this log (below),
+  `ANYLOGIC_KNOWLEDGE.md` section 3 and `generated/Supermarket/GENERATED.md`. It mirrors
+  `production_line.md` sections 1-8 with a JSON line number per figure and records five
+  deviations: minutes instead of hours (D1), the CamelCase `generated/Supermarket/` folder (D2),
+  that `python -m app generate` **cannot** build this spec because `app/planner.py` classifies
+  `SelectOutput` as `UNSUPPORTABLE` and exits 2 (D3), that the JSON twin has no reader and no
+  `spec_graph` twin (D4), and that the inherited presentation assets (`layout.png`, `3d/*.dae`)
+  are referenced but absent (D5). Section 4 also fixes the benchmark direction: `Wq = 4.28 min` is
+  an *upper bound*, because triangular(2,4,8) has `CV = 0.267 < 1` and the shortest-queue rule
+  equalises the lanes.
+- Made `.clinerules` portable for a fresh clone: the enforced-runner example uses
+  `scripts\Invoke-Guarded.ps1` relative to the repository root instead of the absolute path of this
+  machine, the TelaioTech references are marked as living **outside** the repository (absent in a
+  clone, by design), and section 5 explains why `generated/telaiotech_asis/` is an isolated orphan
+  that must not be hand-edited or regenerated.
+- De-duplicated `README.md` section 5: the TelaioTech "Markdown specs" and "generated/" bullets and
+  the E1-E4 bullet each appeared twice; the second copy is gone. Supermarket now has its own
+  entries there, with G1 and G2 as the two unchecked items.
+- Neither `.alp` was touched: both hashes still match the values recorded two sections above
+  (`F6CA16FF...CF38D38` and `013F4E17...DBD1CF`). Gates G1 and G2 remain open, and section 10 rows
+  1, 2, 3 and 6 remain open by design.
+
