@@ -206,16 +206,16 @@ naming scheme, the technical rules and the validation gates.
   10 gates, documents, CLI (`plan`, `generate`, `validate`, `inventory`, `catalog`)
 - [x] `utilities/layout.py` + `config/layout.xml` - deterministic geometry, no numbers in code
 - [x] `specifications/example.json` - a complete specification that builds (`Source -> Queue -> Service -> Sink`)
-- [~] `tests/` - 55 `unittest` tests, 54 passing: the six templates round-trip byte-identical,
-  the blocked `TelaioTech_ASIS` plan resolves its requirements the same way, and the example spec
-  builds and passes every gate. The one failure is
-  `ParityTest.test_blocked_plan_matches_the_powershell_plan_line_for_line`: `app/planner.py`
-  deliberately words the experiment operation `final time 8760 hours (stop condition left as the
-  donor's - manual step)` where the golden `generated/telaiotech_asis/PLAN.md` says `stop at 8760
-  hours`, because only `<FinalTime>` is written and `<StopOption>` is left alone. The port and its
-  record disagree by design, so resolving it is a decision, not a typo: regenerate the golden (it
+- [~] `tests/` - 55 `unittest` tests, 54 passing in the original working copy. The failing one is
+  `ParityTest.test_blocked_plan_matches_the_powershell_plan_line_for_line`, and it cannot pass in a
+  clone for two independent reasons. First, the golden `generated/telaiotech_asis/PLAN.md` records
+  an absolute path on line 5 (`C:\Users\...\specifications\spec_graph.json`), so the comparison is
+  bound to the machine the golden was made on. Second, `app/planner.py` deliberately words the
+  experiment operation `final time 8760 hours (stop condition left as the donor's - manual step)`
+  where the golden says `stop at 8760 hours`, because only `<FinalTime>` is written and
+  `<StopOption>` is left alone. Resolving it is a decision, not a typo: regenerate the golden (it
   is a recorded PowerShell artifact, see `.clinerules` 5) or let the parity allowance in
-  `tests/test_pipeline.py` accept the rewording
+  `tests/test_pipeline.py` accept the rewording and the path
 - [x] `specifications/supermarket.md` - the Markdown spec `.clinerules` section 3 asks for,
   mirroring `production_line.md` sections 1-8 with a JSON line number per figure; its D3 records
   that the pipeline cannot build it, and why

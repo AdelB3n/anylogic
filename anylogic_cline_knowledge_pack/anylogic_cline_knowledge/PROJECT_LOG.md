@@ -210,6 +210,14 @@ touched, and no model claim changed status: gate G1 and gate G2 remain open.
   detached worktree, where it fails too (first on line 5, which records an absolute path, then on
   the same row), so it predates this pass. Left as a decision - regenerate the golden or widen the
   parity allowance - and `README.md` section 5 now says 54 of 55 instead of claiming a green suite.
+- A fresh clone of `origin/master` was then verified out of `%TEMP%`, because the point of this pass
+  is a repository a new session can actually use: 109 tracked files, no `.bak`, both specs and
+  `tools/build_supermarket.py` present, and `python tools/build_supermarket.py --check` reports
+  `19/19 gates passed` with exit 0. The suite is 54 of 55 there too, but it fails **earlier** - at
+  PLAN.md line 4, the row that records the absolute path of `specifications/spec_graph.json` - which
+  proves the parity test is path-bound as well as wording-bound: it cannot pass outside the machine
+  the golden was written on. `README.md` section 5 now gives both causes in the order a clone meets
+  them.
 - Neither `.alp` was touched: both hashes still match the values recorded two sections above
   (`F6CA16FF...CF38D38` and `013F4E17...DBD1CF`). Gates G1 and G2 remain open, and section 10 rows
   1, 2, 3 and 6 remain open by design.
