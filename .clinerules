@@ -101,6 +101,12 @@ Reference implementation for this repository: `TelaioTech_ASIS.alp` and
 `TelaioTech_FUTURE.alp` (case study in
 `..\TelaioTech_Assignment\04_AnyLogic\AnyLogic_model_specification.md`).
 
+Those three files live **outside this repository** (see section 7). A fresh clone will not
+contain them, and nothing in the pipeline needs them: they are the case study that motivated
+the rules, not an input. Do not report them as missing, and do not try to recreate them from
+memory - the only builds that exist here are `specifications/*.md` plus whatever
+`generated/` already holds.
+
 ---
 
 ## 2. Folder ownership (hard rule)
@@ -191,6 +197,13 @@ This is the repository-level expansion of Phases 1-7 of the role workflow above:
 5. Report numbers **in model units and in the reporting unit** (hours -> calendar days with
    the 24 h/d conversion, or the declared 7/5 working-day factor).
 
+One folder under `generated/` predates this workflow: `generated/telaiotech_asis/` holds only
+`PLAN.md`, the recorded output of a run that stopped with exit code 2 because no template
+declares `SelectOutput`, `Split`, `Combine`, `Schedule`, `Failure` or `TimeMeasure*`. Its source
+specification is the external `..\TelaioTech_Assignment\` document named in section 1, so the
+folder has no `specifications/*.md` behind it. That is expected, not a breach of section 2:
+leave it in place, keep it out of any regeneration, and do not hand-edit it.
+
 ---
 
 ## 6. Validation gates (do not skip)
@@ -257,7 +270,10 @@ The caps above are enforced by `scripts\Invoke-Guarded.ps1`, not by good intenti
 command (`python -m app ...`, `python -m unittest`, `scripts\Get-AlpInventory.ps1`,
 `scripts\Build-Catalog.ps1`, `scripts\Get-SpecGraph.ps1`) runs through it:
 
-    powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\Users\ShkoupPc\Documents\management engineering BG\OM\AnyLogicAI\scripts\Invoke-Guarded.ps1' -FilePath python -ArgumentLine '-m app build production_line' -MaxSeconds 120
+    powershell -NoProfile -ExecutionPolicy Bypass -File 'scripts\Invoke-Guarded.ps1' -FilePath python -ArgumentLine '-m app build production_line' -MaxSeconds 120
+
+The path is relative to the repository root, so it works in any clone. Use an absolute path
+only when the working directory is somewhere else.
 
 What it does:
 
