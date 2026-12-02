@@ -289,7 +289,3 @@ on this model by design (D3). It cannot open AnyLogic, so two gates stay open:
 6. If a launch aborts with a JVM *out of native memory* error, that is the host, not the model:
    `generated/Supermarket/hs_err_pid15772.log` is the one such dump that is kept in this
    repository on purpose, as evidence for that claim. Free RAM or run with a smaller heap.
-
-
-
-
