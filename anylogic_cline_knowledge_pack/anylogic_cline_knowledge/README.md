@@ -13,7 +13,7 @@ This folder is a portable knowledge pack for the AnyLogic project-generation wor
    - `WOM`
    - `agent_based`
 3. Keep the existing generator and project files. Do not replace them with this pack.
-4. Wiring is already in place in this workspace: `.clinerules` at the repository root opens with a
+4. Wiring is already in place in this workspace: `.clinerules` at the repository root carries a
    `Knowledge pack (read before generating)` section that points here and declares this pack
    advisory. `CLINE_RULES.md` restates the same precedence from this side. If you copy the pack into a
    different workspace, add that pointer yourself - a pack in a subfolder is not auto-loaded.
