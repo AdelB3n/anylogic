@@ -23,7 +23,7 @@ Before implementation:
 
 Execution constraints:
 - One agent only; no subagents or parallel work.
-- Do not reread all four reference projects.
+- Do not reread all six reference projects.
 - Do not modify reference projects.
 - Do not recursively scan the workspace.
 - Work sequentially in small stages.

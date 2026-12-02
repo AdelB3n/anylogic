@@ -68,6 +68,20 @@ If this role conflicts with sections 1-7, the role and the safety rules above wi
 stay read-only, no result is reported as verified unless AnyLogic produced it, and no XML is
 invented. The validation gates in section 6 still apply once a real build exists.
 
+## Knowledge pack (read before generating)
+
+Durable AnyLogic knowledge for this workspace lives in
+`anylogic_cline_knowledge_pack/anylogic_cline_knowledge/`: `ANYLOGIC_KNOWLEDGE.md` (template
+inventory, demonstrated outcomes, pitfalls, and section 10 open discrepancies), `VALIDATED_PATTERNS.md`
+(verified serialization patterns and the pre-flight checklist) and `PROJECT_LOG.md` (dated,
+append-only corrections with evidence). Read the first two before the first generation step of a task
+instead of rescanning `templates/`; read `generated/<model_name>/VALIDATION.md` before trusting any
+claim about an existing generated model.
+
+The pack is **advisory**. Where it disagrees with this file, or with the repository as it actually
+is, this file and the repository win, and the disagreement is recorded in `ANYLOGIC_KNOWLEDGE.md`
+section 10 - never resolved by silently editing one side.
+
 ---
 
 # AnyLogicAI - working rules
