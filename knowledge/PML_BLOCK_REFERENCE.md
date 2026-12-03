@@ -100,11 +100,13 @@ clone silently becomes an illegal instance:
 
 | Class | entries in `<GenericParameterSubstitute>` |
 |---|---|
-| `ResourcePool` | 1 |
+| `ResourcePool` | 1 (`1412336243135`) |
+| `Service` | 1 (`1412336243141`) |
+| `SelectOutput` | 1 (`1412336242931`) |
 | `Downtime` | 1 (`1412336243196`) |
 | `Split` | 2 (`1412336242938`, `1412336242939`) |
 | `Combine` | 3 (`1412336242935`, `1412336242936`, `1412336242937`) |
-| `Service`, `Seize`, `SelectOutput` | see the class section below |
+| `Seize` | not measured here - no instance in the working project (it uses `Service` only, 0 `Seize` blocks); clone one from `templates/JOB SHOP` |
 
 A documentation error worth recording: an earlier revision of the TelaioTech implementation notes
 said "three (resp. two) generic substitutes" for `Split` and `Combine`. The file says **2 for `Split`
@@ -211,7 +213,7 @@ frees; the pair must name the **same pool**, or the resource is never returned a
 `Verified from the library declaration` (class entry line 40526) and `Verified in AnyLogic`
 (17 instances, two runs to 8 760 h).
 
-**Ports**: `in`, `out`, `outPreempted`, `outTimeout`.
+**Ports**: `in`, `out`, `outPreempted`, `outTimeout`. **Generic substitute**: 1 (`1412336243141`).
 
 **Parameter list** - roughly 40 entries, and the order matters because it must equal the class's
 declaration order. The verified contiguous run is:

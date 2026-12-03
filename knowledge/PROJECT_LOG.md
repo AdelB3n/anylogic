@@ -52,7 +52,6 @@ still unproven - are `..\TelaioTech_Assignment\04_AnyLogic\TELAIOTECH_ASIS_IMPLE
 this repository. It is the file every `TELAIOTECH_ASIS_IMPLEMENTATION.md` reference in `knowledge/`
 points at.
 
-
 Three compile rounds, each followed by a permanent gate:
 
 | Round | Console | Cause | Gate added |
