@@ -82,6 +82,82 @@ The pack is **advisory**. Where it disagrees with this file, or with the reposit
 is, this file and the repository win, and the disagreement is recorded in `ANYLOGIC_KNOWLEDGE.md`
 section 10 - never resolved by silently editing one side.
 
+## Knowledge base (read before designing)
+
+`knowledge/` at the repository root is the engineering knowledge base built from the simulation
+textbook, the AnyLogic 8 manual in `templates/anylogic-in-3-days.pdf`, and the six templates in this
+repository. It is **documentation only**: no script reads it, and it never authorises an `.alp`
+structure that `catalog/STRUCTURE.md` does not already contain.
+
+Before writing a specification:
+
+0. `knowledge/ANYLOGIC_CLINE_DEEPSEEK_PLAYBOOK.md` - the session procedure, and the four hard truths
+   that govern every task here: **Cline cannot compile or run AnyLogic** (0 instances, no headless
+   runner); a generated `.alp` is a candidate, never a working model; the run console is the only
+   oracle; one agent, one heavy command. It also states where each kind of new discovery must be
+   recorded.
+1. `knowledge/MODELING_RULES.md` - the rules, each with its source label.
+2. `knowledge/MODEL_DESIGN_CHECKLIST.md` - the pre-generation checklist.
+3. `knowledge/conceptual_modeling.md` when the paradigm or the abstraction level is not obvious.
+
+Before writing generator code:
+
+4. `knowledge/PML_BLOCK_REFERENCE.md` - first question before any block is used: **does this class have
+   a real instance in this repository?** It lists the verified parameter order, ports, value encodings
+   and generic-substitute counts for every class that does, and the classes that do not.
+5. `knowledge/ANYLOGIC_IMPLEMENTATION_COOKBOOK.md` - 18 patterns with evidence and failure modes.
+6. `knowledge/queues_resources_routing.md` - the two `SelectOutput` defects and the shortest-queue rules.
+
+Before diagnosing anything:
+
+7. `knowledge/troubleshooting.md` - search it for the exact console text. It holds every build, runtime,
+   silent-wrongness and tooling failure this repository has actually met, with the gate that now
+   prevents each one, plus the diagnostic order for "it runs but the numbers are wrong".
+
+Before claiming anything works:
+
+8. `knowledge/MODEL_VALIDATION_CHECKLIST.md` - the five levels of proof, cheapest first, plus level 2.5:
+   the work-content / capacity-ceiling / Little's-law arithmetic that catches a physically wrong model
+   **before** it reaches the IDE.
+9. `knowledge/verification_validation.md` - what each level does and does not prove.
+
+Before starting a new session's work:
+
+10. `knowledge/PROJECT_LOG.md` - append-only; it holds the current state, the console output behind it,
+    and the gates that are still open. Read it; never rewrite it.
+
+Status vocabulary is shared with this file: `Verified in AnyLogic`, `Verified from the library
+declaration`, `Verified from templates`, `Book-derived`, `Manual-derived`, `Observed`, `Inferred`,
+`Unverified`. A `Book-derived` statement about AnyLogic 6 is not evidence about AnyLogic 8.9.10.
+
+`knowledge/STUDY_PROGRESS.md` records which textbook chapters have and have not been read, so a new
+session does not re-read them. `knowledge/BOOK_STUDY_REPORT.md` records why each was selected.
+
+## Keeping the knowledge base cumulative
+
+This base is not a report; it is the memory of the project. Every session that learns something adds it
+to exactly one place, and the choice is mechanical:
+
+| Discovery | Goes to |
+|---|---|
+| a new error, its cause, its fix | `knowledge/troubleshooting.md` |
+| a serialization fact (parameter order, port, encoding, default, generic count) | `knowledge/PML_BLOCK_REFERENCE.md` |
+| a reusable wiring pattern | `knowledge/ANYLOGIC_IMPLEMENTATION_COOKBOOK.md` (new P-number) |
+| a rule that should bind future models | `knowledge/MODELING_RULES.md` |
+| a check to run before publishing | `knowledge/MODEL_VALIDATION_CHECKLIST.md` |
+| run length, seeds, warm-up, reporting | `knowledge/experimentation_and_kpis.md` |
+| what happened, when, with which console | `knowledge/PROJECT_LOG.md` (append; never rewrite) |
+
+Four obligations that come with it:
+
+1. **Correct, never delete.** A superseded statement keeps its text and gains a dated correction line,
+   because a reader needs to know which sentence earlier sessions acted on.
+2. **Convert every confirmed defect into a gate**, then record it. A repair without a gate comes back -
+   it already did once in this repository.
+3. **Never present a mock or donor result as evidence about a production model**, and never turn an
+   assumption into a technical fact.
+4. **Leave an open question as a gate with the experiment that would close it**, not as prose.
+
 ---
 
 # AnyLogicAI - working rules
