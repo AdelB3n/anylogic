@@ -149,4 +149,52 @@ produced run A; without it the before/after table cannot be reproduced.
 | "the 232-vs-184 gap should disappear after the repair" | it narrowed to 166 vs 184; the residual is the utilisation gap plus the rework share, and the forecast of 175-193 was computed at 100 % utilisation and 44 h/machine | `TELAIOTECH_ASIS_IMPLEMENTATION.md` s.4.3 |
 | "warm-up is a footnote" | the cumulative mean landed inside the benchmark band while the model was 26 % wrong | `experimentation_and_kpis.md` s.6 |
 
+---
+
+## 2026-12-04 - knowledge base pushed; the substitute table re-measured and corrected
+
+### 3.1 The push
+
+`github.com/AdelB3n/anylogic` had moved on without this clone: `master` carried one commit this
+repository did not (`3104b43 Add files via upload`), so `git push` was rejected as non-fast-forward and
+needed `fetch` + `rebase` first. The knowledge base then went out as `cf9dd37` + `0e095d4`, and the
+remote `master` is `0e095d40a044d3e3fb690982ce24ff9d29b5d1ab`.
+
+### 3.2 Two playbooks, one filename
+
+The upload is a **different document** from the one in `knowledge/`: 444 lines of generic workflow plus a
+copy/paste master prompt, against 218 lines of repository-specific procedure. Neither is a stale copy of
+the other, but two files with one name at two paths is the ambiguity this base exists to prevent. Both
+now start with a pointer to the other; `.clinerules` item 0 and `README.md` continue to make
+`knowledge/ANYLOGIC_CLINE_DEEPSEEK_PLAYBOOK.md` the one that governs work here.
+
+### 3.3 The substitute table was measured, not assumed
+
+Re-measured by parsing `<EmbeddedObject>` / `<ActiveObjectClass><ClassName>` in every `.alp` in this
+repository and in `TelaioTech_ASIS.alp`, which is **outside it**
+(`..\TelaioTech_Assignment\New Model\TelaiotechProject\`, 324 776 B, 43 instances, 8 classes).
+`Verified from the working project`:
+
+- one `<GenericParameterSubstitute>` wrapper per instance, without exception - 43/43 in TelaioTech,
+  18/18 `JOB SHOP`, 23/23 `Supermarket`, 10/10 `PmlDonor1`;
+- the `<GenericParameterSubstituteReference>` count inside it varies: 1 for
+  `Service`/`ResourcePool`/`SelectOutput`/`Downtime`/`Seize`, **2** for `Split`, **3** for `Combine`;
+- the `ItemName` is per project, not per library: `JOB SHOP`'s three `ResourcePool`s carry four distinct
+  identities (`1412336243135`, `1684858435622`, `1684864418077`, `1684937960944`).
+
+So the old column heading ("entries in `<GenericParameterSubstitute>`") named the wrong quantity, and
+the `Service` value of **1** is confirmed on 17 of 17 instances. `Seize` is no longer "not measured":
+`JOB SHOP` has `seizeCNC` (Id `1684938191676`, `ItemName 1412336243147`).
+
+### 3.4 What this cost, and the rule it earns
+
+A grep for a class name is not a measurement: `<ClassName><![CDATA[Service]]></ClassName>` occurs **76**
+times in a file with 17 `Service` blocks, because it appears in each block definition, in each substitute
+reference and in each connector that touches the block. Recorded in `PML_BLOCK_REFERENCE.md` s.1.
+
+Unchanged and still open: **G5** (is remaining processing time preserved across a suspension?), the
+lead-time instrumentation (`tools/build_telaiotech.py` 570-574 shares one FIFO queue between release and
+exit, which is why WIP and Little's law disagree by 4.5x), and the `planning`/`warehouse` saturation that
+may be the real throughput ceiling below 184.
+
 

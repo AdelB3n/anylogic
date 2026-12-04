@@ -1,5 +1,10 @@
 # Playbook - how a Cline session works in this repository
 
+> This file governs work **in this repository**. The generic workflow and the copy/paste master prompt
+> for the task itself live at
+> [`../ANYLOGIC_CLINE_DEEPSEEK_PLAYBOOK.md`](../ANYLOGIC_CLINE_DEEPSEEK_PLAYBOOK.md); read this one
+> first, and prefer this one where they disagree.
+
 Written 2026-12-03, after the first project that went all the way from a written specification to a
 model that compiled, ran, was diagnosed and was repaired. Every rule below comes from something that
 actually went wrong or actually worked in this repository. Nothing here is a preference.

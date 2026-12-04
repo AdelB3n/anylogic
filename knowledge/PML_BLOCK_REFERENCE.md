@@ -95,23 +95,68 @@ Every block is one `<EmbeddedObject>` that is a direct child of `<EmbeddedObject
 </EmbeddedObject>
 ```
 
-**Generic substitute counts** (`Verified from the working project`). Getting this count wrong is how a
-clone silently becomes an illegal instance:
+**Generic substitute counts** (`Verified from the working project`, re-measured 2026-12-04 over the whole
+repository). Getting this shape wrong is how a clone silently becomes an illegal instance. There are
+**two** different quantities and conflating them costs a build:
 
-| Class | entries in `<GenericParameterSubstitute>` |
-|---|---|
-| `ResourcePool` | 1 (`1412336243135`) |
-| `Service` | 1 (`1412336243141`) |
-| `SelectOutput` | 1 (`1412336242931`) |
-| `Downtime` | 1 (`1412336243196`) |
-| `Split` | 2 (`1412336242938`, `1412336242939`) |
-| `Combine` | 3 (`1412336242935`, `1412336242936`, `1412336242937`) |
-| `Seize` | not measured here - no instance in the working project (it uses `Service` only, 0 `Seize` blocks); clone one from `templates/JOB SHOP` |
+- every block instance carries **exactly one** `<GenericParameterSubstitute>` wrapper - 43 of 43 block
+  instances in `TelaioTech_ASIS.alp`, 10 of 10 in `templates/PmlDonor1`, 18 of 18 in `templates/JOB SHOP`,
+  23 of 23 in `generated/Supermarket`;
+- inside that single wrapper the number of `<GenericParameterSubstituteReference>` children varies by
+  class **and by instance**, so read it off the block you are cloning.
 
-A documentation error worth recording: an earlier revision of the TelaioTech implementation notes
-said "three (resp. two) generic substitutes" for `Split` and `Combine`. The file says **2 for `Split`
-and 3 for `Combine`**, which is also the order a fork-then-join needs (one in, two out; two in, one
-out). The file is the authority.
+`TelaioTech_ASIS.alp` is **not in this repository** - it lives in
+`..\TelaioTech_Assignment\New Model\TelaiotechProject\` (324 776 B, 8 block classes, 43 instances).
+
+| Class | instances in `TelaioTech_ASIS.alp` | `<GenericParameterSubstitute>` | `<...Reference>` children | `ItemName` |
+|---|---|---|---|---|
+| `ResourcePool` | 12 | 1 | 1 | `1412336243135` |
+| `Service` | 17 | 1 | 1 | `1412336243141` |
+| `SelectOutput` | 8 | 1 | 1 | `1412336242931` |
+| `Downtime` | 2 | 1 | 1 | `1412336243196` |
+| `Split` | 1 | 1 | **2** | `1412336242938`, `1412336242939` |
+| `Combine` | 1 | 1 | **3** | `1412336242935`, `1412336242936`, `1412336242937` |
+| `Seize` | 0 here | 1 | 1 | `1412336243147` - measured in `templates/JOB SHOP/JOB SHOP.alp`, block `seizeCNC`, Id `1684938191676` |
+
+`Source`, `Sink`, `Queue` and `Delay` each measure 1 wrapper with 1 reference (`1412336242928`,
+`1412336242929`, `1412336242932`, `1412336242930`).
+
+**The `ItemName` is not a constant.** It is an identity minted when the block was created in that project,
+so it survives a library version change but not a project change: the three `ResourcePool`s in
+`templates/JOB SHOP` carry four distinct `ItemName`s (`1412336243135`, `1684858435622`, `1684864418077`,
+`1684937960944`) - the pools added in a later editing session were given new identities, and one of those
+instances carries two references. Copy the wrapper from the block you are cloning; never type an
+`ItemName`, and never assume one reference per instance.
+
+The `Split` shape, read out of `TelaioTech_ASIS.alp` lines 7768-7779, is one wrapper holding two
+references:
+
+```xml
+<GenericParameterSubstitute>
+  <GenericParameterSubstituteReference>
+    <PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+    <ClassName><![CDATA[Split]]></ClassName>
+    <ItemName><![CDATA[1412336242938]]></ItemName>
+  </GenericParameterSubstituteReference>
+  <GenericParameterSubstituteReference>
+    ... <ItemName><![CDATA[1412336242939]]></ItemName> ...
+  </GenericParameterSubstituteReference>
+</GenericParameterSubstitute>
+```
+
+Two documentation errors worth recording, both caught by re-reading the file rather than the notes:
+
+1. An earlier revision of the TelaioTech implementation notes said "three (resp. two) generic
+   substitutes" for `Split` and `Combine`. The file says **2 references for `Split` and 3 for
+   `Combine`**, which is also the order a fork-then-join needs (one in, two out; two in, one out).
+2. The table above was headed "entries in `<GenericParameterSubstitute>`" while counting the
+   references *inside* it, so it read as "two wrappers" for `Split`. Corrected 2026-12-04: the wrapper
+   count is 1 for every class measured, and it is the reference count that varies.
+
+The file is the authority, and the only way to read it correctly is to parse `<EmbeddedObject>` /
+`<ActiveObjectClass><ClassName>` and count `<GenericParameterSubstituteReference>` - a grep for the
+class name counts connectors, references and block definitions together (76 hits for `Service` in a
+file with 17 `Service` blocks).
 
 **Value encodings observed** (`Verified from the working project`):
 
@@ -208,12 +253,20 @@ P1 and P3; nothing to add here.
 frees; the pair must name the **same pool**, or the resource is never returned and utilisation pins at
 1 (`ANYLOGIC_IMPLEMENTATION_COOKBOOK.md` P1, failure mode b).
 
+**Donor, measured 2026-12-04**: `templates/JOB SHOP/JOB SHOP.alp` contains exactly one `Seize` -
+`seizeCNC`, Id `1684938191676`, one substitute wrapper with one reference,
+`ItemName 1412336243147`, `seizeFromOnePool` unset and `resourceSets = { { CNC } }`. That is the block
+to clone for any model that seizes explicitly instead of letting `Service` do it. The TelaioTech model
+itself has **0** `Seize` blocks - all 17 operations are `Service`.
+
 ### 3.6 `Service` - the block this project settled
 
 `Verified from the library declaration` (class entry line 40526) and `Verified in AnyLogic`
 (17 instances, two runs to 8 760 h).
 
-**Ports**: `in`, `out`, `outPreempted`, `outTimeout`. **Generic substitute**: 1 (`1412336243141`).
+**Ports**: `in`, `out`, `outPreempted`, `outTimeout`. **Generic substitute**: one wrapper, one
+reference (`1412336243141`) - measured on 17 of 17 instances, which is also what makes the table above
+readable as "1" for every class that is not a fork or a join.
 
 **Parameter list** - roughly 40 entries, and the order matters because it must equal the class's
 declaration order. The verified contiguous run is:
@@ -275,7 +328,8 @@ an expression plus `choiceIsVolatile` for the ones that read a value - the file 
 
 `Verified in AnyLogic`: `splitParallel` fed two branches for 8 760 h and never lost an agent.
 
-**Ports**: `in`, `out`, `outCopy`. **Generic substitutes**: 2.
+**Ports**: `in`, `out`, `outCopy`. **Generic substitutes**: 1 wrapper with **2** references
+(`1412336242938`, `1412336242939`; `TelaioTech_ASIS.alp` lines 7768-7779).
 **Parameters, in order** (from the file):
 
 ```
@@ -295,7 +349,8 @@ fallback exists for exactly this symptom, and the run proved it is not needed.
 `Verified in AnyLogic`: `joinAssembly` released 232 orders in run A and 166 in run B, always matching
 the sink count, so the join never deadlocked.
 
-**Ports**: `in1`, `in2`, `out`. **Generic substitutes**: 3.
+**Ports**: `in1`, `in2`, `out`. **Generic substitutes**: 1 wrapper with **3** references
+(`1412336242935`, `1412336242936`, `1412336242937`).
 **Parameters, in order**:
 
 ```
@@ -311,7 +366,8 @@ with no history.
 ### 3.10 `Downtime` - the only failure/maintenance element in PML 8.9.10
 
 `Verified in AnyLogic` (two instances, 225-226 events per year) and
-`Verified from the library declaration` (class entry line 47705). 1 generic substitute `1412336243196`.
+`Verified from the library declaration` (class entry line 47705). 1 wrapper with 1 reference
+(`1412336243196`), measured on 2 of 2 instances.
 
 **Parameters, in order** (from the file):
 

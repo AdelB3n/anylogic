@@ -9,6 +9,12 @@ production-system description into a real, editable AnyLogic project
 > descriptor where stated. Re-check the installed version before relying
 > on version-specific names or XML structures.
 
+> **Where this file sits.** This is the generic workflow and the copy/paste master prompt for the task.
+> The repository-specific session procedure - read order, evidence labels, generator contract, gates and
+> the anti-patterns this repository has already paid for - is
+> [`knowledge/ANYLOGIC_CLINE_DEEPSEEK_PLAYBOOK.md`](knowledge/ANYLOGIC_CLINE_DEEPSEEK_PLAYBOOK.md), and
+> that one governs work in this repository where the two disagree.
+
 ## 1. Core principle
 
 The goal is not to generate a plausible-looking XML file or a mock
